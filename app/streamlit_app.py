@@ -20,7 +20,7 @@ from reportlab.lib.pagesizes import A4
 
 
 # =========================================================
-# PAGE CONFIG
+# PAGE CONFIGURATION
 # =========================================================
 
 st.set_page_config(
@@ -42,13 +42,10 @@ DATA_PATH = (
 
 # =========================================================
 # DARK THEME
-# CSS ONLY — NO CUSTOM HTML COMPONENTS
 # =========================================================
 
 st.markdown("""
 <style>
-
-/* Main application */
 
 .stApp {
     background-color: #07111f;
@@ -69,8 +66,6 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
-/* Sidebar */
-
 [data-testid="stSidebar"] {
     background-color: #10243a;
     border-right: 1px solid #263a50;
@@ -79,8 +74,6 @@ st.markdown("""
 [data-testid="stSidebar"] * {
     color: #e8f2ff;
 }
-
-/* Typography */
 
 h1, h2, h3, h4 {
     color: #f1f7ff !important;
@@ -93,8 +86,6 @@ p, label {
 [data-testid="stCaptionContainer"] {
     color: #9aacc2;
 }
-
-/* Metric cards */
 
 [data-testid="stMetric"] {
     background-color: #11243a;
@@ -111,8 +102,6 @@ p, label {
     color: #5eead4 !important;
 }
 
-/* Tabs */
-
 button[data-baseweb="tab"] {
     color: #bdcde0;
     font-weight: 700;
@@ -121,8 +110,6 @@ button[data-baseweb="tab"] {
 button[data-baseweb="tab"][aria-selected="true"] {
     color: #5eead4;
 }
-
-/* Buttons */
 
 .stButton > button,
 .stDownloadButton > button {
@@ -140,33 +127,23 @@ button[data-baseweb="tab"][aria-selected="true"] {
     border-color: #5eead4;
 }
 
-/* Dataframes */
-
 [data-testid="stDataFrame"] {
     border: 1px solid #263d54;
     border-radius: 12px;
 }
-
-/* Select boxes */
 
 [data-baseweb="select"] > div {
     background-color: #14283e;
     border-color: #344b63;
 }
 
-/* Dividers */
-
 hr {
     border-color: #263d54;
 }
 
-/* Alerts */
-
 [data-testid="stAlert"] {
     border-radius: 10px;
 }
-
-/* Progress */
 
 .stProgress > div > div > div {
     background-color: #2dd4bf;
@@ -209,7 +186,7 @@ def load_data(file_path):
 
     if missing:
         raise ValueError(
-            "Missing columns: "
+            "Missing required columns: "
             + ", ".join(missing)
         )
 
@@ -218,6 +195,7 @@ def load_data(file_path):
         "G_count",
         "D_count"
     ]:
+
         data[column] = pd.to_numeric(
             data[column],
             errors="coerce"
@@ -230,6 +208,7 @@ def load_data(file_path):
         "G_status",
         "D_status"
     ]:
+
         data[column] = (
             data[column]
             .astype("string")
@@ -237,7 +216,9 @@ def load_data(file_path):
         )
 
     data["treatment_norm"] = (
-        data["treatment"].str.lower()
+        data["treatment"]
+        .str.lower()
+        .str.strip()
     )
 
     return data
@@ -257,8 +238,6 @@ if df is None:
 
     st.error("Collection dataset not found.")
 
-    st.write("Expected file:")
-
     st.code(str(DATA_PATH))
 
     st.info(
@@ -272,90 +251,6 @@ if df is None:
 if df.empty:
 
     st.error("The dataset contains no records.")
-    st.stop()
-
-
-# =========================================================
-# SIDEBAR
-# =========================================================
-
-with st.sidebar:
-
-    st.title("🌾 TerraSpectra")
-
-    st.caption("RESEARCH INTELLIGENCE PLATFORM")
-
-    st.divider()
-
-    st.subheader("Data Filters")
-
-    sensor_options = sorted(
-        df["sensor"].dropna().unique().tolist()
-    )
-
-    treatment_options = sorted(
-        df["treatment"].dropna().unique().tolist()
-    )
-
-    genotype_options = sorted(
-        df["genotype"].dropna().unique().tolist()
-    )
-
-    selected_sensors = st.multiselect(
-        "Sensor",
-        sensor_options,
-        default=sensor_options
-    )
-
-    selected_treatments = st.multiselect(
-        "Treatment",
-        treatment_options,
-        default=treatment_options
-    )
-
-    selected_genotypes = st.multiselect(
-        "Genotype",
-        genotype_options,
-        default=genotype_options
-    )
-
-    st.divider()
-
-    st.subheader("Dataset Information")
-
-    st.metric("Total Records", f"{len(df):,}")
-
-    st.metric("Sensors", len(sensor_options))
-
-    st.metric("Genotypes", len(genotype_options))
-
-    st.divider()
-
-    st.caption(
-        "This project analyses collection metadata "
-        "and acquisition patterns. It is not a "
-        "validated disease prediction system."
-    )
-
-
-# =========================================================
-# FILTER DATA
-# =========================================================
-
-filtered = df[
-    df["sensor"].isin(selected_sensors)
-    & df["treatment"].isin(selected_treatments)
-    & df["genotype"].isin(selected_genotypes)
-].copy()
-
-
-if filtered.empty:
-
-    st.warning(
-        "No data found for the selected filters. "
-        "Please change your filters."
-    )
-
     st.stop()
 
 
@@ -442,6 +337,270 @@ def acquisition_quality(series):
     return observed / denominator * 100
 
 
+def build_quality_report(data):
+
+    checks = []
+
+    def add_check(name, issue_count):
+
+        checks.append({
+
+            "Validation Check": name,
+
+            "Issues Found": int(issue_count),
+
+            "Status": (
+                "PASS"
+                if issue_count == 0
+                else "WARNING"
+            )
+
+        })
+
+    # 1. Missing values
+
+    missing_count = int(
+        data.isna().sum().sum()
+    )
+
+    add_check(
+        "Missing Values",
+        missing_count
+    )
+
+    # 2. Duplicate collection records
+
+    identifier_columns = [
+
+        column
+
+        for column in [
+            "sensor",
+            "pot",
+            "side",
+            "leaf",
+            "dpi"
+        ]
+
+        if column in data.columns
+
+    ]
+
+    if identifier_columns:
+
+        duplicate_count = int(
+            data.duplicated(
+                subset=identifier_columns
+            ).sum()
+        )
+
+    else:
+
+        duplicate_count = int(
+            data.duplicated().sum()
+        )
+
+    add_check(
+        "Duplicate Collection Records",
+        duplicate_count
+    )
+
+    # 3. Negative measurements
+
+    negative_count = int(
+        (data["G_count"] < 0).sum()
+        +
+        (data["D_count"] < 0).sum()
+    )
+
+    add_check(
+        "Negative Measurements",
+        negative_count
+    )
+
+    # 4. Invalid DPI values
+
+    valid_dpi = {
+
+        -1, 0, 4, 5, 6, 7, 8,
+
+        10, 11, 12, 13, 14, 15,
+
+        16, 17, 18, 19, 20
+
+    }
+
+    invalid_dpi = int(
+        (
+            ~data["dpi"].isin(valid_dpi)
+        ).sum()
+    )
+
+    add_check(
+        "Invalid DPI Values",
+        invalid_dpi
+    )
+
+    # 5. Invalid acquisition statuses
+
+    valid_status = {
+
+        "Observed",
+
+        "Not sampled",
+
+        "Technical missing"
+
+    }
+
+    invalid_status = (
+
+        ~data["G_status"].isin(valid_status)
+
+    ).sum() + (
+
+        ~data["D_status"].isin(valid_status)
+
+    ).sum()
+
+    add_check(
+        "Invalid Acquisition Status",
+        invalid_status
+    )
+
+    # 6. Invalid treatment labels
+
+    treatment = (
+        data["treatment"]
+        .astype("string")
+        .str.lower()
+        .str.strip()
+    )
+
+    valid_treatment = (
+
+        treatment.str.contains(
+            "infect",
+            na=False
+        )
+        |
+        treatment.str.contains(
+            "control|healthy",
+            regex=True,
+            na=False
+        )
+
+    )
+
+    invalid_treatment = int(
+        (~valid_treatment).sum()
+    )
+
+    add_check(
+        "Invalid Treatment Labels",
+        invalid_treatment
+    )
+
+    return pd.DataFrame(checks)
+
+
+# =========================================================
+# SIDEBAR
+# =========================================================
+
+with st.sidebar:
+
+    st.title("🌾 TerraSpectra")
+
+    st.caption("RESEARCH INTELLIGENCE PLATFORM")
+
+    st.divider()
+
+    st.subheader("Data Filters")
+
+    sensor_options = sorted(
+        df["sensor"].dropna().unique().tolist()
+    )
+
+    treatment_options = sorted(
+        df["treatment"].dropna().unique().tolist()
+    )
+
+    genotype_options = sorted(
+        df["genotype"].dropna().unique().tolist()
+    )
+
+    selected_sensors = st.multiselect(
+        "Sensor",
+        sensor_options,
+        default=sensor_options
+    )
+
+    selected_treatments = st.multiselect(
+        "Treatment",
+        treatment_options,
+        default=treatment_options
+    )
+
+    selected_genotypes = st.multiselect(
+        "Genotype",
+        genotype_options,
+        default=genotype_options
+    )
+
+    st.divider()
+
+    st.subheader("Dataset Information")
+
+    st.metric(
+        "Total Records",
+        f"{len(df):,}"
+    )
+
+    st.metric(
+        "Sensors",
+        len(sensor_options)
+    )
+
+    st.metric(
+        "Genotypes",
+        len(genotype_options)
+    )
+
+    st.divider()
+
+    st.caption(
+        "This project analyses collection metadata "
+        "and acquisition patterns. It is not a "
+        "validated disease prediction system."
+    )
+
+
+# =========================================================
+# FILTER DATA
+# =========================================================
+
+filtered = df[
+
+    df["sensor"].isin(selected_sensors)
+
+    & df["treatment"].isin(selected_treatments)
+
+    & df["genotype"].isin(selected_genotypes)
+
+].copy()
+
+
+if filtered.empty:
+
+    st.warning(
+        "No data found for the selected filters. "
+        "Please change your filters."
+    )
+
+    st.stop()
+
+
 # =========================================================
 # HERO SECTION
 # =========================================================
@@ -478,31 +637,41 @@ st.info(
 treatment_norm = filtered["treatment_norm"]
 
 infected_mask = (
+
     treatment_norm.str.contains(
         "infect",
         na=False
     )
+
     &
+
     ~treatment_norm.str.contains(
         "non.?infect",
         regex=True,
         na=False
     )
+
 )
 
 non_infected_mask = (
+
     treatment_norm.str.contains(
         "non.?infect|control|healthy",
         regex=True,
         na=False
     )
+
 )
 
 total_records = len(filtered)
 
-infected = int(infected_mask.sum())
+infected = int(
+    infected_mask.sum()
+)
 
-non_infected = int(non_infected_mask.sum())
+non_infected = int(
+    non_infected_mask.sum()
+)
 
 sensor_count = filtered["sensor"].nunique()
 
@@ -616,17 +785,11 @@ with q1:
 
     st.progress(g_quality / 100)
 
-    st.write(
-        f"Observed: {observed_g:,}"
-    )
+    st.write(f"Observed: {observed_g:,}")
 
-    st.write(
-        f"Not sampled: {not_sampled_g:,}"
-    )
+    st.write(f"Not sampled: {not_sampled_g:,}")
 
-    st.write(
-        f"Technical missing: {technical_g:,}"
-    )
+    st.write(f"Technical missing: {technical_g:,}")
 
 
 with q2:
@@ -640,17 +803,11 @@ with q2:
 
     st.progress(d_quality / 100)
 
-    st.write(
-        f"Observed: {observed_d:,}"
-    )
+    st.write(f"Observed: {observed_d:,}")
 
-    st.write(
-        f"Not sampled: {not_sampled_d:,}"
-    )
+    st.write(f"Not sampled: {not_sampled_d:,}")
 
-    st.write(
-        f"Technical missing: {technical_d:,}"
-    )
+    st.write(f"Technical missing: {technical_d:,}")
 
 
 st.caption(
@@ -1086,10 +1243,133 @@ with tab4:
 
 
 # =========================================================
-# TAB 5: DATA QUALITY
+# TAB 5: ADVANCED DATA QUALITY AUDIT
 # =========================================================
 
 with tab5:
+
+    st.subheader("Advanced Data Quality Audit")
+
+    st.caption(
+        "Automated validation of the currently selected collection records."
+    )
+
+    quality_report = build_quality_report(filtered)
+
+    total_checks = len(quality_report)
+
+    passed_checks = int(
+        quality_report["Status"].eq("PASS").sum()
+    )
+
+    failed_checks = total_checks - passed_checks
+
+    q1, q2, q3 = st.columns(3)
+
+    q1.metric(
+        "Total Validation Checks",
+        total_checks
+    )
+
+    q2.metric(
+        "Passed Checks",
+        passed_checks
+    )
+
+    q3.metric(
+        "Warnings",
+        failed_checks
+    )
+
+    st.divider()
+
+    if failed_checks == 0:
+
+        st.success(
+            "All data quality validation checks passed!"
+        )
+
+    else:
+
+        st.warning(
+            f"{failed_checks} validation checks require attention."
+        )
+
+    st.subheader("Validation Results")
+
+    st.dataframe(
+        quality_report,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # Validation summary chart
+
+    status_summary = (
+
+        quality_report.groupby("Status")
+
+        .size()
+
+        .reset_index(name="Checks")
+
+    )
+
+    fig = px.bar(
+
+        status_summary,
+
+        x="Status",
+
+        y="Checks",
+
+        color="Status",
+
+        text="Checks",
+
+        title="Validation Check Summary"
+
+    )
+
+    fig.update_traces(
+        textposition="outside"
+    )
+
+    st.plotly_chart(
+        chart_layout(fig, 320),
+        use_container_width=True
+    )
+
+    # Missing values
+
+    st.subheader("Missing Values by Column")
+
+    missing_report = pd.DataFrame({
+
+        "Column": filtered.columns,
+
+        "Missing Values": [
+
+            int(filtered[column].isna().sum())
+
+            for column in filtered.columns
+
+        ]
+
+    })
+
+    missing_report = missing_report.sort_values(
+        "Missing Values",
+        ascending=False
+    )
+
+    st.dataframe(
+        missing_report,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # Acquisition status
 
     st.subheader("Acquisition Status Analysis")
 
@@ -1151,11 +1431,26 @@ with tab5:
             use_container_width=True
         )
 
-
     st.info(
         "Empty cells indicate no HSI acquisition due to sampling. "
-        "NA indicates missing data due to a technical malfunction. "
+        "NA indicates missing data due to technical malfunction. "
         "These categories should not be interpreted as zero counts."
+    )
+
+    st.divider()
+
+    st.download_button(
+
+        label="⬇ Download Data Quality Report",
+
+        data=quality_report.to_csv(
+            index=False
+        ).encode("utf-8"),
+
+        file_name="TerraSpectra_Data_Quality_Report.csv",
+
+        mime="text/csv"
+
     )
 
 
@@ -1202,7 +1497,7 @@ with tab6:
 
 
 # =========================================================
-# PDF REPORT
+# PDF REPORT GENERATION
 # =========================================================
 
 def generate_pdf():
@@ -1210,12 +1505,19 @@ def generate_pdf():
     buffer = BytesIO()
 
     doc = SimpleDocTemplate(
+
         buffer,
+
         pagesize=A4,
+
         rightMargin=40,
+
         leftMargin=40,
+
         topMargin=40,
+
         bottomMargin=40
+
     )
 
     styles = getSampleStyleSheet()
@@ -1299,14 +1601,22 @@ def generate_pdf():
 
         ["G Completeness", f"{g_quality:.1f}%"],
 
-        ["D Completeness", f"{d_quality:.1f}%"]
+        ["D Completeness", f"{d_quality:.1f}%"],
+
+        ["Quality Checks Passed", str(passed_checks)],
+
+        ["Quality Warnings", str(failed_checks)]
 
     ]
 
     table = Table(
+
         rows,
+
         colWidths=[320, 130],
+
         repeatRows=1
+
     )
 
     table.setStyle(
@@ -1314,6 +1624,7 @@ def generate_pdf():
         TableStyle([
 
             (
+
                 "BACKGROUND",
                 (0, 0),
                 (-1, 0),
@@ -1321,6 +1632,7 @@ def generate_pdf():
             ),
 
             (
+
                 "TEXTCOLOR",
                 (0, 0),
                 (-1, 0),
@@ -1328,6 +1640,7 @@ def generate_pdf():
             ),
 
             (
+
                 "FONTNAME",
                 (0, 0),
                 (-1, 0),
@@ -1335,6 +1648,7 @@ def generate_pdf():
             ),
 
             (
+
                 "GRID",
                 (0, 0),
                 (-1, -1),
@@ -1343,6 +1657,7 @@ def generate_pdf():
             ),
 
             (
+
                 "ROWBACKGROUNDS",
                 (0, 1),
                 (-1, -1),
@@ -1353,6 +1668,7 @@ def generate_pdf():
             ),
 
             (
+
                 "PADDING",
                 (0, 0),
                 (-1, -1),
@@ -1366,6 +1682,88 @@ def generate_pdf():
     story.extend([
 
         table,
+
+        Spacer(1, 20),
+
+        Paragraph(
+            "Data Quality Validation",
+            styles["Heading2"]
+        )
+
+    ])
+
+    quality_rows = [
+
+        ["Validation Check", "Issues", "Status"]
+
+    ]
+
+    for _, row in quality_report.iterrows():
+
+        quality_rows.append([
+
+            str(row["Validation Check"]),
+
+            str(row["Issues Found"]),
+
+            str(row["Status"])
+
+        ])
+
+    quality_table = Table(
+
+        quality_rows,
+
+        colWidths=[260, 70, 100],
+
+        repeatRows=1
+
+    )
+
+    quality_table.setStyle(
+
+        TableStyle([
+
+            (
+
+                "BACKGROUND",
+                (0, 0),
+                (-1, 0),
+                colors.HexColor("#087F78")
+            ),
+
+            (
+
+                "TEXTCOLOR",
+                (0, 0),
+                (-1, 0),
+                colors.white
+            ),
+
+            (
+
+                "GRID",
+                (0, 0),
+                (-1, -1),
+                0.5,
+                colors.HexColor("#D0D7DE")
+            ),
+
+            (
+
+                "PADDING",
+                (0, 0),
+                (-1, -1),
+                7
+            )
+
+        ])
+
+    )
+
+    story.extend([
+
+        quality_table,
 
         Spacer(1, 20),
 
@@ -1398,7 +1796,7 @@ def generate_pdf():
 
 
 # =========================================================
-# EXPORT REPORT
+# EXPORT RESEARCH REPORT
 # =========================================================
 
 section(
