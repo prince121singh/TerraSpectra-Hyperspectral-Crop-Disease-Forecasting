@@ -1,8 +1,10 @@
-import pandas as pd
 from pathlib import Path
 
+import pandas as pd
+
+
 # ============================================================
-# PROJECT CONFIGURATION
+# PROJECT PATHS
 # ============================================================
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,6 +16,11 @@ INPUT_FILE = RAW_DIR / "Data_description.csv"
 
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
 REQUIRED_COLUMNS = [
     "pot",
     "side",
@@ -23,7 +30,6 @@ REQUIRED_COLUMNS = [
     "confidence"
 ]
 
-# Recognized disease labels
 DISEASE_MAPPING = {
     "infected": 1,
     "non-infected": 0,
@@ -36,14 +42,14 @@ DISEASE_MAPPING = {
 
 
 # ============================================================
-# LOAD RAW ANNOTATIONS
+# LOAD ANNOTATIONS
 # ============================================================
 
 def load_annotations():
 
     if not INPUT_FILE.exists():
         raise FileNotFoundError(
-            f"Dataset not found: {INPUT_FILE}"
+            f"Annotation file not found: {INPUT_FILE}"
         )
 
     data = pd.read_csv(
@@ -56,18 +62,14 @@ def load_annotations():
     )
 
     if data.empty:
-        raise ValueError("The annotation dataset is empty.")
+        raise ValueError("Annotation dataset is empty.")
 
-    if len(data.columns) != len(REQUIRED_COLUMNS):
+    if len(data.columns) != 6:
         raise ValueError(
-            "Unexpected dataset structure. "
-            "Expected exactly 6 annotation columns."
+            "Unexpected annotation dataset structure."
         )
 
     data.columns = REQUIRED_COLUMNS
-
-    print("Raw dataset loaded successfully.")
-    print("Raw records:", len(data))
 
     return data
 
@@ -80,38 +82,31 @@ def clean_annotations(data):
 
     data = data.copy()
 
-    # Normalize text columns
-    text_columns = ["side", "genotype", "treatment"]
+    missing_columns = [
+        column
+        for column in REQUIRED_COLUMNS
+        if column not in data.columns
+    ]
 
-    for column in text_columns:
+    if missing_columns:
+        raise ValueError(
+            f"Missing required columns: {missing_columns}"
+        )
+
+    # Normalize text columns
+    for column in ["side", "genotype", "treatment"]:
         data[column] = (
             data[column]
             .astype("string")
             .str.strip()
         )
 
-    # Convert numeric columns safely
-    numeric_columns = ["pot", "leaf", "confidence"]
-
-    for column in numeric_columns:
-
-        original_values = data[column].copy()
-
+    # Convert numeric columns
+    for column in ["pot", "leaf", "confidence"]:
         data[column] = pd.to_numeric(
             data[column],
             errors="coerce"
         )
-
-        invalid_count = (
-            original_values.notna() &
-            data[column].isna()
-        ).sum()
-
-        if invalid_count:
-            print(
-                f"Warning: {invalid_count} invalid values "
-                f"found in {column}."
-            )
 
     # Normalize treatment labels
     normalized_treatment = (
@@ -121,41 +116,168 @@ def clean_annotations(data):
         .str.strip()
     )
 
-    # Map recognized labels only
+    # Disease classification
     data["disease_label"] = (
-        normalized_treatment.map(DISEASE_MAPPING)
+        normalized_treatment
+        .map(DISEASE_MAPPING)
         .astype("Int64")
     )
 
-    # Duplicate detection
-    duplicate_count = data.duplicated(
-        subset=["pot", "side", "leaf"]
-    ).sum()
+    print("\nANNOTATION CLEANING SUMMARY")
+    print("-" * 45)
 
-    print("\nData validation results")
-    print("-----------------------")
-    print("Total records:", len(data))
-    print("Duplicate records:", duplicate_count)
-    print("Missing values:", data.isna().sum().sum())
+    print(f"Total records: {len(data)}")
 
-    unknown_labels = (
-        data.loc[
-            data["disease_label"].isna(),
-            "treatment"
-        ]
-        .value_counts(dropna=False)
+    print(
+        "Missing values:",
+        int(data.isna().sum().sum())
     )
 
     print(
-        "Unrecognized treatment labels:",
-        len(data[data["disease_label"].isna()])
+        "Duplicate annotations:",
+        int(
+            data.duplicated(
+                subset=["pot", "side", "leaf"]
+            ).sum()
+        )
     )
 
-    if not unknown_labels.empty:
-        print("\nUnrecognized treatment values:")
-        print(unknown_labels)
+    print("\nDisease distribution:")
+
+    print(
+        data["disease_label"]
+        .value_counts(dropna=False)
+    )
+
+    unknown_treatments = sorted(
+        normalized_treatment[
+            ~normalized_treatment.isin(
+                DISEASE_MAPPING.keys()
+            )
+        ]
+        .dropna()
+        .unique()
+        .tolist()
+    )
+
+    if unknown_treatments:
+        print(
+            "\nUnknown treatment labels:",
+            unknown_treatments
+        )
 
     return data
+
+
+# ============================================================
+# ADVANCED ANNOTATION QUALITY ANALYSIS
+# ============================================================
+
+def analyze_annotation_quality(data):
+
+    data = data.copy()
+
+    total_records = len(data)
+
+    if total_records == 0:
+        raise ValueError(
+            "Cannot analyze an empty dataset."
+        )
+
+    required_quality_columns = [
+        "pot",
+        "side",
+        "leaf",
+        "confidence",
+        "disease_label"
+    ]
+
+    missing_columns = [
+        column
+        for column in required_quality_columns
+        if column not in data.columns
+    ]
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing quality analysis columns: {missing_columns}"
+        )
+
+    # Duplicate analysis
+    duplicate_count = int(
+        data.duplicated(
+            subset=["pot", "side", "leaf"]
+        ).sum()
+    )
+
+    # Confidence validation
+    confidence = pd.to_numeric(
+        data["confidence"],
+        errors="coerce"
+    )
+
+    valid_confidence = confidence.isin([1, 2])
+
+    invalid_confidence_count = int(
+        (
+            confidence.notna()
+            & ~valid_confidence
+        ).sum()
+    )
+
+    missing_confidence_count = int(
+        confidence.isna().sum()
+    )
+
+    # Unknown disease labels
+    unknown_labels = int(
+        data["disease_label"].isna().sum()
+    )
+
+    # Missing-value analysis
+    total_missing = int(
+        data.isna().sum().sum()
+    )
+
+    total_cells = (
+        total_records * len(data.columns)
+    )
+
+    missing_percentage = round(
+        (total_missing / total_cells) * 100,
+        2
+    ) if total_cells else 0
+
+    # Project-defined quality indicator
+    duplicate_percentage = (
+        duplicate_count / total_records
+    ) * 100
+
+    invalid_percentage = (
+        (invalid_confidence_count + unknown_labels)
+        / total_records
+    ) * 100
+
+    quality_score = round(
+        max(
+            0,
+            100 - duplicate_percentage - invalid_percentage
+        ),
+        2
+    )
+
+    report = {
+        "total_records": total_records,
+        "duplicate_annotations": duplicate_count,
+        "invalid_confidence_values": invalid_confidence_count,
+        "missing_confidence_values": missing_confidence_count,
+        "unknown_disease_labels": unknown_labels,
+        "total_missing_values": total_missing,
+        "missing_percentage": missing_percentage,
+        "annotation_quality_score": quality_score
+    }
+
+    return report
 
 
 # ============================================================
@@ -164,28 +286,43 @@ def clean_annotations(data):
 
 def generate_quality_report(data):
 
-    report = []
+    report = pd.DataFrame({
+        "column": data.columns,
+        "total_records": len(data),
 
-    for column in data.columns:
+        "missing_values": [
+            int(data[column].isna().sum())
+            for column in data.columns
+        ],
 
-        report.append({
-            "column": column,
-            "total_records": len(data),
-            "missing_values": int(data[column].isna().sum()),
-            "missing_percentage": round(
-                data[column].isna().mean() * 100, 2
-            ),
-            "unique_values": int(data[column].nunique())
-        })
+        "missing_percentage": [
+            round(
+                data[column].isna().mean() * 100,
+                2
+            )
+            for column in data.columns
+        ],
 
-    quality_report = pd.DataFrame(report)
+        "unique_values": [
+            int(data[column].nunique(dropna=True))
+            for column in data.columns
+        ]
+    })
 
-    quality_report.to_csv(
-        PROCESSED_DIR / "data_quality_report.csv",
+    output_file = (
+        PROCESSED_DIR / "data_quality_report.csv"
+    )
+
+    report.to_csv(
+        output_file,
         index=False
     )
 
-    return quality_report
+    print(
+        f"\nQuality report saved: {output_file}"
+    )
+
+    return report
 
 
 # ============================================================
@@ -194,57 +331,77 @@ def generate_quality_report(data):
 
 def save_processed_data(data):
 
-    # Save all cleaned annotations
+    # Save cleaned annotations
+    cleaned_file = (
+        PROCESSED_DIR / "leaf_annotations_clean.csv"
+    )
+
     data.to_csv(
-        PROCESSED_DIR / "leaf_annotations_clean.csv",
+        cleaned_file,
         index=False
     )
 
-    # Save high-confidence records
+    # Save high-confidence annotations
     high_confidence = data[
         data["confidence"] == 1
     ].copy()
 
+    high_confidence_file = (
+        PROCESSED_DIR / "high_confidence_annotations.csv"
+    )
+
     high_confidence.to_csv(
-        PROCESSED_DIR / "high_confidence_annotations.csv",
+        high_confidence_file,
         index=False
     )
 
-    # Save data quality report
-    quality_report = generate_quality_report(data)
+    # Generate column-wise quality report
+    generate_quality_report(data)
 
-    # Calculate disease statistics
-    infected = int(
-        (data["disease_label"] == 1).sum()
+    # Generate disease summary
+    disease_summary = (
+        data["disease_label"]
+        .value_counts(dropna=False)
+        .rename_axis("disease_label")
+        .reset_index(name="record_count")
     )
 
-    non_infected = int(
-        (data["disease_label"] == 0).sum()
+    summary_file = (
+        PROCESSED_DIR / "annotation_summary.csv"
     )
 
-    unknown = int(
-        data["disease_label"].isna().sum()
+    disease_summary.to_csv(
+        summary_file,
+        index=False
     )
 
-    print("\n================================")
-    print("     PREPROCESSING SUMMARY")
-    print("================================")
+    # Generate advanced quality metrics
+    quality_metrics = analyze_annotation_quality(data)
 
-    print("Total annotations:", len(data))
-    print("High-confidence records:", len(high_confidence))
-    print("Infected:", infected)
-    print("Non-infected:", non_infected)
-    print("Unknown disease labels:", unknown)
+    metrics_file = (
+        PROCESSED_DIR / "annotation_quality_metrics.csv"
+    )
 
-    print("\nGenerated files:")
-    print("- leaf_annotations_clean.csv")
-    print("- high_confidence_annotations.csv")
-    print("- data_quality_report.csv")
+    pd.DataFrame(
+        [quality_metrics]
+    ).to_csv(
+        metrics_file,
+        index=False
+    )
 
-    print("\nData quality report:")
-    print(quality_report.to_string(index=False))
+    print("\nPROCESSED FILES SAVED")
+    print("-" * 45)
 
-    print("\nPreprocessing completed successfully!")
+    print(cleaned_file)
+    print(high_confidence_file)
+    print(summary_file)
+    print(metrics_file)
+
+    print("\nADVANCED QUALITY METRICS")
+    print("-" * 45)
+
+    for key, value in quality_metrics.items():
+        print(f"{key}: {value}")
 
 
 # ============================================================
@@ -253,13 +410,17 @@ def save_processed_data(data):
 
 def main():
 
-    print("\nStarting TerraSpectra preprocessing...\n")
+    print("=" * 55)
+    print("TERRASPECTRA ANNOTATION PREPROCESSING")
+    print("=" * 55)
 
     data = load_annotations()
 
-    data = clean_annotations(data)
+    cleaned_data = clean_annotations(data)
 
-    save_processed_data(data)
+    save_processed_data(cleaned_data)
+
+    print("\nPreprocessing completed successfully.")
 
 
 if __name__ == "__main__":
