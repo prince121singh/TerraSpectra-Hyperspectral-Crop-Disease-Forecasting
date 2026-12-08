@@ -1,0 +1,3 @@
+sensor,total_pots,average_G_observation_rate,average_D_observation_rate,average_G_maximum_gap,average_D_maximum_gap
+SWIR,48,80.09,55.9,4.0,4.0
+VNIR,48,80.09,55.9,4.0,4.0

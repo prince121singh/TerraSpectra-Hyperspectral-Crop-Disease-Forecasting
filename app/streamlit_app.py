@@ -859,7 +859,7 @@ section(
     "Explore the dataset using the following research modules."
 )
 
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
 
     "📈 Collection Trends",
 
@@ -871,7 +871,9 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 
     "🔍 Data Quality",
 
-    "📋 Data Explorer"
+    "📋 Data Explorer",
+
+    "Temporal Analysis"
 
 ])
 
@@ -1497,6 +1499,92 @@ with tab6:
 
 
 # =========================================================
+
+# =========================================================
+# TAB 7: TEMPORAL SAMPLING ANALYSIS
+# =========================================================
+
+with tab7:
+
+    from src.temporal_analysis import analyze_temporal_sampling
+
+    st.subheader("Temporal Sampling Consistency Analysis")
+
+    try:
+        temporal_detail, temporal_summary = analyze_temporal_sampling(filtered)
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Sensor-Pot Groups", len(temporal_detail))
+        col2.metric(
+            "Average G Observation Rate",
+            f"{temporal_detail['G_observation_rate'].mean():.1f}%"
+        )
+        col3.metric(
+            "Average D Observation Rate",
+            f"{temporal_detail['D_observation_rate'].mean():.1f}%"
+        )
+
+        st.markdown("### Sensor-wise Observation Comparison")
+
+        chart_data = temporal_summary.set_index("sensor")[
+            ["average_G_observation_rate", "average_D_observation_rate"]
+        ]
+        chart_data.columns = ["G Observation Rate (%)", "D Observation Rate (%)"]
+        st.bar_chart(chart_data)
+
+        st.markdown("### Maximum Observation Gap Comparison")
+
+        gap_data = temporal_summary.set_index("sensor")[
+            ["average_G_maximum_gap", "average_D_maximum_gap"]
+        ]
+        gap_data.columns = ["G Maximum Gap", "D Maximum Gap"]
+        st.bar_chart(gap_data)
+
+        threshold = st.number_input(
+            "Flag maximum observation gaps at or above (DPI days)",
+            min_value=1,
+            max_value=100,
+            value=4
+        )
+
+        flagged = temporal_detail[
+            (
+                temporal_detail["G_maximum_observation_gap"].fillna(0) >= threshold
+            )
+            |
+            (
+                temporal_detail["D_maximum_observation_gap"].fillna(0) >= threshold
+            )
+        ]
+
+        st.metric("Groups above selected threshold", len(flagged))
+        st.dataframe(flagged, use_container_width=True, hide_index=True)
+
+        st.download_button(
+            "Download Temporal Detail CSV",
+            temporal_detail.to_csv(index=False).encode("utf-8"),
+            "TerraSpectra_Temporal_Detail.csv",
+            "text/csv"
+        )
+
+        st.download_button(
+            "Download Sensor Summary CSV",
+            temporal_summary.to_csv(index=False).encode("utf-8"),
+            "TerraSpectra_Temporal_Summary.csv",
+            "text/csv"
+        )
+
+        st.info(
+            "Observation gaps represent differences between consecutive "
+            "recorded DPI values. They do not automatically indicate missed "
+            "scheduled observations."
+        )
+
+    except (ValueError, KeyError) as error:
+        st.error(f"Temporal analysis could not be generated: {error}")
+
+
 # PDF REPORT GENERATION
 # =========================================================
 
