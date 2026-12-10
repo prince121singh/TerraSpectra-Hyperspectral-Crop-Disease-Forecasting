@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from io import BytesIO
 from datetime import datetime
 
@@ -25,7 +25,7 @@ from reportlab.lib.pagesizes import A4
 
 st.set_page_config(
     page_title="TerraSpectra | Research Intelligence",
-    page_icon="🌾",
+    page_icon="ðŸŒ¾",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -510,7 +510,7 @@ def build_quality_report(data):
 
 with st.sidebar:
 
-    st.title("🌾 TerraSpectra")
+    st.title("ðŸŒ¾ TerraSpectra")
 
     st.caption("RESEARCH INTELLIGENCE PLATFORM")
 
@@ -605,7 +605,7 @@ if filtered.empty:
 # HERO SECTION
 # =========================================================
 
-st.title("🌾 TerraSpectra")
+st.title("ðŸŒ¾ TerraSpectra")
 
 st.markdown(
     "## Hyperspectral Crop Research & Collection Analytics"
@@ -861,17 +861,17 @@ section(
 
 tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
 
-    "📈 Collection Trends",
+    "ðŸ“ˆ Collection Trends",
 
-    "🧪 Treatment",
+    "ðŸ§ª Treatment",
 
-    "🌱 Genotypes",
+    "ðŸŒ± Genotypes",
 
-    "🔥 DPI Heatmap",
+    "ðŸ”¥ DPI Heatmap",
 
-    "🔍 Data Quality",
+    "ðŸ” Data Quality",
 
-    "📋 Data Explorer",
+    "ðŸ“‹ Data Explorer",
 
     "Temporal Analysis"
 
@@ -964,7 +964,7 @@ with tab1:
 
                 st.plotly_chart(
                     chart_layout(fig),
-                    use_container_width=True
+                    width="stretch"
                 )
 
 
@@ -1018,7 +1018,7 @@ with tab2:
 
         st.plotly_chart(
             chart_layout(fig),
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -1070,7 +1070,7 @@ with tab2:
 
         st.plotly_chart(
             chart_layout(fig),
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -1158,7 +1158,7 @@ with tab3:
 
                 st.plotly_chart(
                     chart_layout(fig, 420),
-                    use_container_width=True
+                    width="stretch"
                 )
 
 
@@ -1240,7 +1240,7 @@ with tab4:
 
                 st.plotly_chart(
                     chart_layout(fig, 430),
-                    use_container_width=True
+                    width="stretch"
                 )
 
 
@@ -1301,7 +1301,7 @@ with tab5:
 
     st.dataframe(
         quality_report,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1339,7 +1339,7 @@ with tab5:
 
     st.plotly_chart(
         chart_layout(fig, 320),
-        use_container_width=True
+        width="stretch"
     )
 
     # Missing values
@@ -1367,7 +1367,7 @@ with tab5:
 
     st.dataframe(
         missing_report,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1430,7 +1430,7 @@ with tab5:
 
         st.plotly_chart(
             chart_layout(fig),
-            use_container_width=True
+            width="stretch"
         )
 
     st.info(
@@ -1443,7 +1443,7 @@ with tab5:
 
     st.download_button(
 
-        label="⬇ Download Data Quality Report",
+        label="â¬‡ Download Data Quality Report",
 
         data=quality_report.to_csv(
             index=False
@@ -1476,7 +1476,7 @@ with tab6:
 
     st.dataframe(
         display_data,
-        use_container_width=True,
+        width="stretch",
         height=450,
         hide_index=True
     )
@@ -1487,7 +1487,7 @@ with tab6:
 
     st.download_button(
 
-        label="⬇ Download Filtered CSV",
+        label="â¬‡ Download Filtered CSV",
 
         data=csv_data,
 
@@ -1559,7 +1559,7 @@ with tab7:
         ]
 
         st.metric("Groups above selected threshold", len(flagged))
-        st.dataframe(flagged, use_container_width=True, hide_index=True)
+        st.dataframe(flagged, width="stretch", hide_index=True)
 
         st.download_button(
             "Download Temporal Detail CSV",
@@ -1898,7 +1898,7 @@ try:
 
     st.download_button(
 
-        label="📄 Download PDF Report",
+        label="ðŸ“„ Download PDF Report",
 
         data=pdf_file,
 
@@ -1929,6 +1929,6 @@ st.caption(
 )
 
 st.caption(
-    "Research prototype • VNIR / SWIR • "
+    "Research prototype â€¢ VNIR / SWIR â€¢ "
     "Collection metadata analytics"
 )
