@@ -122,3 +122,45 @@ def test_empty_dataset_rejected():
 
     with pytest.raises(ValueError):
         analyze_annotation_quality(empty_data)
+def test_schema_validation_rejects_missing_column():
+
+    from src.preprocessing import validate_schema
+
+    data = sample_data().drop(columns=["pot"])
+
+    with pytest.raises(ValueError):
+        validate_schema(data)
+
+
+def test_numeric_validation_detects_invalid_values():
+
+    data = sample_data()
+
+    data.loc[0, "pot"] = "invalid"
+
+    result = clean_annotations(data)
+    report = analyze_annotation_quality(result)
+
+    assert report["invalid_numeric_values"] == 1
+    assert report["invalid_records"] == 1
+
+
+def test_validation_status_pass():
+
+    result = clean_annotations(sample_data())
+    report = analyze_annotation_quality(result)
+
+    assert report["validation_status"] == "PASS"
+    assert report["valid_records"] == 3
+
+
+def test_validation_status_review_required():
+
+    data = sample_data()
+    data.loc[0, "confidence"] = "5"
+
+    result = clean_annotations(data)
+    report = analyze_annotation_quality(result)
+
+    assert report["validation_status"] == "REVIEW REQUIRED"
+    assert report["invalid_records"] == 1
