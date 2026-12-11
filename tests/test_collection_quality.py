@@ -74,3 +74,29 @@ def test_quality_summary_unique_categories():
     assert result.loc[0, "unique_sensors"] == 2
     assert result.loc[0, "unique_genotypes"] == 2
     assert result.loc[0, "unique_treatments"] == 2
+
+
+def test_advanced_sensor_statistics():
+
+    data = sample_features()
+
+    data["total_sampling_days"] = [10, 10, 10]
+    data["G_observed_days"] = [8, 6, 9]
+    data["D_observed_days"] = [7, 5, 8]
+
+    result = analyze_sensor_performance(data)
+
+    vnir = result[result["sensor"] == "VNIR"].iloc[0]
+    swir = result[result["sensor"] == "SWIR"].iloc[0]
+
+    assert vnir["unique_genotypes"] == 2
+    assert vnir["unique_treatments"] == 2
+
+    assert vnir["G_observation_coverage_percentage"] == 70
+    assert vnir["D_observation_coverage_percentage"] == 60
+
+    assert swir["G_observation_coverage_percentage"] == 90
+    assert swir["D_observation_coverage_percentage"] == 80
+
+    assert vnir["G_technical_missing"] == 1
+    assert swir["D_technical_missing"] == 1

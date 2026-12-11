@@ -53,7 +53,7 @@ def load_features(file_path=INPUT_FILE):
 
 
 def analyze_sensor_performance(data):
-    """Compare collection performance between sensors."""
+    """Generate detailed sensor-wise statistical analysis."""
 
     result = (
         data.groupby("sensor")
@@ -65,6 +65,10 @@ def analyze_sensor_performance(data):
             ),
             observed_measurements=("observed_measurements", "sum"),
             possible_measurements=("possible_measurements", "sum"),
+            unique_genotypes=("genotype", "nunique"),
+            unique_treatments=("treatment", "nunique"),
+            G_technical_missing=("G_technical_missing", "sum"),
+            D_technical_missing=("D_technical_missing", "sum"),
         )
         .reset_index()
     )
@@ -78,6 +82,39 @@ def analyze_sensor_performance(data):
     result["average_sampling_coverage"] = (
         result["average_sampling_coverage"].round(2)
     )
+
+    # Calculate separate G and D observation coverage
+    if {
+        "total_sampling_days",
+        "G_observed_days",
+        "D_observed_days",
+    }.issubset(data.columns):
+
+        observation_summary = (
+            data.groupby("sensor")
+            .agg(
+                total_sampling_days=("total_sampling_days", "sum"),
+                G_observed_days=("G_observed_days", "sum"),
+                D_observed_days=("D_observed_days", "sum"),
+            )
+            .reset_index()
+        )
+
+        result = result.merge(
+            observation_summary,
+            on="sensor",
+            how="left",
+        )
+
+        denominator = result["total_sampling_days"].replace(0, pd.NA)
+
+        result["G_observation_coverage_percentage"] = (
+            result["G_observed_days"] / denominator * 100
+        ).round(2)
+
+        result["D_observation_coverage_percentage"] = (
+            result["D_observed_days"] / denominator * 100
+        ).round(2)
 
     return result
 
@@ -171,8 +208,8 @@ def save_reports(reports, output_dir=OUTPUT_DIR):
 
 
 def main():
-    print("\nTERRASPECTRA COLLECTION QUALITY ANALYSIS")
-    print("=" * 50)
+    print("\nTERRASPECTRA ADVANCED COLLECTION QUALITY ANALYSIS")
+    print("=" * 55)
 
     data = load_features()
 
@@ -186,11 +223,11 @@ def main():
     save_reports(reports)
 
     print("\nCOLLECTION QUALITY SUMMARY")
-    print("=" * 50)
-
+    print("=" * 55)
     print(reports["quality"].to_string(index=False))
 
-    print("\nSENSOR COMPARISON")
+    print("\nADVANCED SENSOR COMPARISON")
+    print("=" * 55)
     print(reports["sensor"].to_string(index=False))
 
     print("\nCollection quality analysis completed successfully.")
