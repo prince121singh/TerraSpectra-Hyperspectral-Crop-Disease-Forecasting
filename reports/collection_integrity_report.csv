@@ -1,0 +1,13 @@
+check,status,issue_count,details
+Required columns,PASS,0,All required columns are present.
+Dataset availability,PASS,0,Dataset contains records.
+Missing values,PASS,0,Checks missing values across required columns.
+Category label validation,PASS,0,"Sensor, genotype and treatment labels must not be blank."
+Duplicate sensor-pot records,PASS,0,Each sensor-pot combination should be unique.
+Numeric validity,PASS,0,Checks numeric fields for invalid or non-finite values.
+Non-negative measurements,PASS,0,Counts and measurement totals must not be negative.
+Coverage percentage range,PASS,0,Sampling coverage must be between 0 and 100.
+Measurement consistency,PASS,0,Observed measurements cannot exceed possible measurements.
+Leaf total consistency,PASS,0,Total leaves must equal G leaves plus D leaves.
+Observation day consistency,PASS,0,G and D observation categories must sum to total sampling days.
+Observation date range,PASS,0,First observation DPI cannot exceed last observation DPI.
