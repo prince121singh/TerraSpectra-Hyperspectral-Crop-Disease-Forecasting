@@ -8,7 +8,6 @@ import pandas as pd
 # ============================================================
 
 ROOT = Path(__file__).resolve().parent.parent
-
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 
@@ -30,11 +29,19 @@ REQUIRED_COLUMNS = [
     "confidence"
 ]
 
-NUMERIC_COLUMNS = [
-    "pot",
-    "leaf",
-    "confidence"
-]
+NUMERIC_COLUMNS = ["pot", "leaf", "confidence"]
+
+VALID_CATEGORIES = {
+    "side": {"D", "G"},
+    "genotype": {"EPO_67", "EPO_68"},
+    "treatment": {"Infected", "Non-infected"}
+}
+
+NUMERIC_RANGES = {
+    "pot": (1, 48),
+    "leaf": (1, 3),
+    "confidence": (1, 2)
+}
 
 DISEASE_MAPPING = {
     "infected": 1,
@@ -68,9 +75,7 @@ def load_annotations():
     )
 
     if data.empty:
-        raise ValueError(
-            "Annotation dataset is empty."
-        )
+        raise ValueError("Annotation dataset is empty.")
 
     if len(data.columns) != 6:
         raise ValueError(
@@ -113,21 +118,14 @@ def validate_schema(data):
 
 
 # ============================================================
-# CLEAN ANNOTATIONS
+# TEXT NORMALIZATION
 # ============================================================
 
-def clean_annotations(data):
-
-    validate_schema(data)
+def normalize_text_columns(data):
 
     data = data.copy()
 
-    # Normalize text columns
-    for column in [
-        "side",
-        "genotype",
-        "treatment"
-    ]:
+    for column in ["side", "genotype", "treatment"]:
 
         data[column] = (
             data[column]
@@ -135,7 +133,40 @@ def clean_annotations(data):
             .str.strip()
         )
 
-    # Convert numeric columns
+    # Standardize category capitalization
+    data["side"] = data["side"].str.upper()
+
+    data["genotype"] = data["genotype"].str.upper()
+
+    treatment_normalized = (
+        data["treatment"]
+        .str.lower()
+        .str.replace("_", "-", regex=False)
+        .str.strip()
+    )
+
+    treatment_mapping = {
+        "infected": "Infected",
+        "non-infected": "Non-infected",
+        "non infected": "Non-infected",
+        "noninfected": "Non-infected"
+    }
+
+    data["treatment"] = treatment_normalized.map(
+        treatment_mapping
+    ).fillna(data["treatment"])
+
+    return data
+
+
+# ============================================================
+# NUMERIC VALIDATION
+# ============================================================
+
+def validate_numeric_columns(data):
+
+    data = data.copy()
+
     for column in NUMERIC_COLUMNS:
 
         data[column] = pd.to_numeric(
@@ -143,263 +174,68 @@ def clean_annotations(data):
             errors="coerce"
         )
 
-    # Normalize treatment labels
-    normalized_treatment = (
-        data["treatment"]
-        .str.lower()
-        .str.replace("_", "-", regex=False)
-        .str.strip()
-    )
-
-    # Disease classification
-    data["disease_label"] = (
-        normalized_treatment
-        .map(DISEASE_MAPPING)
-        .astype("Int64")
-    )
-
-    print("\nANNOTATION CLEANING SUMMARY")
-    print("-" * 45)
-
-    print(f"Total records: {len(data)}")
-
-    print(
-        "Missing values:",
-        int(data.isna().sum().sum())
-    )
-
-    print(
-        "Duplicate annotations:",
-        int(
-            data.duplicated(
-                subset=["pot", "side", "leaf"]
-            ).sum()
-        )
-    )
-
-    print("\nDisease distribution:")
-
-    print(
-        data["disease_label"]
-        .value_counts(dropna=False)
-    )
-
-    unknown_treatments = sorted(
-        normalized_treatment[
-            ~normalized_treatment.isin(
-                DISEASE_MAPPING.keys()
-            )
-        ]
-        .dropna()
-        .unique()
-        .tolist()
-    )
-
-    if unknown_treatments:
-
-        print(
-            "\nUnknown treatment labels:",
-            unknown_treatments
-        )
-
     return data
 
 
 # ============================================================
-# ADVANCED ANNOTATION QUALITY ANALYSIS
+# CATEGORY VALIDATION
 # ============================================================
 
-def analyze_annotation_quality(data):
+def analyze_category_issues(data):
 
-    validate_schema(data)
+    issues = {}
 
-    data = data.copy()
+    for column, allowed_values in VALID_CATEGORIES.items():
+
+        invalid_mask = (
+            data[column].notna()
+            & ~data[column].isin(allowed_values)
+        )
+
+        issues[column] = int(invalid_mask.sum())
+
+    return issues
+
+
+# ============================================================
+# NUMERIC RANGE VALIDATION
+# ============================================================
+
+def analyze_numeric_issues(data):
+
+    issues = {}
+
+    for column, (minimum, maximum) in NUMERIC_RANGES.items():
+
+        values = pd.to_numeric(
+            data[column],
+            errors="coerce"
+        )
+
+        invalid_mask = (
+            values.isna()
+            | (values < minimum)
+            | (values > maximum)
+        )
+
+        issues[column] = int(invalid_mask.sum())
+
+    return issues
+
+
+# ============================================================
+# MISSING DATA ANALYSIS
+# ============================================================
+
+def analyze_missing_data(data):
 
     total_records = len(data)
-
-    required_quality_columns = [
-        "disease_label"
-    ]
-
-    missing_columns = [
-        column
-        for column in required_quality_columns
-        if column not in data.columns
-    ]
-
-    if missing_columns:
-        raise ValueError(
-            f"Missing quality analysis columns: {missing_columns}"
-        )
-
-    # Duplicate analysis
-    duplicate_count = int(
-        data.duplicated(
-            subset=["pot", "side", "leaf"]
-        ).sum()
-    )
-
-    # Confidence validation
-    confidence = pd.to_numeric(
-        data["confidence"],
-        errors="coerce"
-    )
-
-    valid_confidence = confidence.isin([1, 2])
-
-    invalid_confidence_count = int(
-        (
-            confidence.notna()
-            & ~valid_confidence
-        ).sum()
-    )
-
-    missing_confidence_count = int(
-        confidence.isna().sum()
-    )
-
-    # Numeric validation
-    invalid_numeric_count = 0
-
-    for column in ["pot", "leaf"]:
-
-        numeric_values = pd.to_numeric(
-            data[column],
-            errors="coerce"
-        )
-
-        invalid_numeric_count += int(
-            numeric_values.isna().sum()
-        )
-
-    # Unknown disease labels
-    unknown_labels = int(
-        data["disease_label"].isna().sum()
-    )
-
-    # Missing-value analysis
-    total_missing = int(
-        data.isna().sum().sum()
-    )
-
-    total_cells = (
-        total_records * len(data.columns)
-    )
-
-    missing_percentage = round(
-        (total_missing / total_cells) * 100,
-        2
-    ) if total_cells else 0
-
-    # Missing required fields
-    missing_required_fields = int(
-        data[REQUIRED_COLUMNS]
-        .isna()
-        .any(axis=1)
-        .sum()
-    )
-
-    # Identify records with validation problems
-    invalid_rows = (
-        data[REQUIRED_COLUMNS]
-        .isna()
-        .any(axis=1)
-    )
-
-    invalid_rows |= ~confidence.isin([1, 2])
-
-    invalid_rows |= data["disease_label"].isna()
-
-    for column in ["pot", "leaf"]:
-
-        numeric_values = pd.to_numeric(
-            data[column],
-            errors="coerce"
-        )
-
-        invalid_rows |= numeric_values.isna()
-
-    duplicate_mask = data.duplicated(
-        subset=["pot", "side", "leaf"],
-        keep="first"
-    )
-
-    invalid_rows |= duplicate_mask
-
-    invalid_record_count = int(
-        invalid_rows.sum()
-    )
-
-    # Project-defined quality indicator
-    quality_score = round(
-        max(
-            0,
-            100 - (
-                invalid_record_count
-                / total_records
-                * 100
-            )
-        ),
-        2
-    )
-
-    report = {
-
-        "total_records": total_records,
-
-        "duplicate_annotations": duplicate_count,
-
-        "invalid_confidence_values": (
-            invalid_confidence_count
-        ),
-
-        "missing_confidence_values": (
-            missing_confidence_count
-        ),
-
-        "unknown_disease_labels": unknown_labels,
-
-        "invalid_numeric_values": (
-            invalid_numeric_count
-        ),
-
-        "missing_required_fields": (
-            missing_required_fields
-        ),
-
-        "total_missing_values": total_missing,
-
-        "missing_percentage": missing_percentage,
-
-        "invalid_records": invalid_record_count,
-
-        "valid_records": (
-            total_records - invalid_record_count
-        ),
-
-        "validation_status": (
-            "PASS"
-            if invalid_record_count == 0
-            else "REVIEW REQUIRED"
-        ),
-
-        "annotation_quality_score": quality_score
-    }
-
-    return report
-
-
-# ============================================================
-# GENERATE DATA QUALITY REPORT
-# ============================================================
-
-def generate_quality_report(data):
 
     report = pd.DataFrame({
 
         "column": data.columns,
 
-        "total_records": len(data),
+        "total_records": total_records,
 
         "missing_values": [
             int(data[column].isna().sum())
@@ -418,7 +254,350 @@ def generate_quality_report(data):
             int(data[column].nunique(dropna=True))
             for column in data.columns
         ]
+
     })
+
+    return report
+
+
+# ============================================================
+# CLEAN ANNOTATIONS
+# ============================================================
+
+def clean_annotations(data):
+
+    validate_schema(data)
+
+    data = normalize_text_columns(data)
+
+    data = validate_numeric_columns(data)
+
+    normalized_treatment = (
+        data["treatment"]
+        .astype("string")
+        .str.lower()
+        .str.replace("_", "-", regex=False)
+        .str.strip()
+    )
+
+    data["disease_label"] = (
+        normalized_treatment
+        .map(DISEASE_MAPPING)
+        .astype("Int64")
+    )
+
+    # --------------------------------------------------------
+    # Row-level validation
+    # --------------------------------------------------------
+
+    quality_issues = []
+
+    for index in data.index:
+
+        row_issues = []
+
+        # Missing fields
+        for column in REQUIRED_COLUMNS:
+
+            if pd.isna(data.at[index, column]):
+                row_issues.append(
+                    f"Missing {column}"
+                )
+
+        # Category validation
+        for column, allowed_values in VALID_CATEGORIES.items():
+
+            value = data.at[index, column]
+
+            if pd.notna(value) and value not in allowed_values:
+
+                row_issues.append(
+                    f"Invalid {column}"
+                )
+
+        # Numeric validation
+        for column, (minimum, maximum) in NUMERIC_RANGES.items():
+
+            value = data.at[index, column]
+
+            if pd.isna(value):
+
+                continue
+
+            if value < minimum or value > maximum:
+
+                row_issues.append(
+                    f"Out of range {column}"
+                )
+
+        # Unknown disease labels
+        if pd.isna(data.at[index, "disease_label"]):
+
+            row_issues.append(
+                "Unknown treatment"
+            )
+
+        quality_issues.append(row_issues)
+
+    data["quality_issues"] = [
+        "; ".join(issues)
+        for issues in quality_issues
+    ]
+
+    data["quality_status"] = [
+        "REVIEW REQUIRED" if issues else "PASS"
+        for issues in quality_issues
+    ]
+
+    # Duplicate detection
+    duplicate_mask = data.duplicated(
+        subset=["pot", "side", "leaf"],
+        keep="first"
+    )
+
+    data["duplicate_annotation"] = duplicate_mask
+
+    # Update quality status for duplicates
+    data.loc[
+        duplicate_mask,
+        "quality_status"
+    ] = "REVIEW REQUIRED"
+
+    data.loc[
+        duplicate_mask,
+        "quality_issues"
+    ] = (
+        data.loc[duplicate_mask, "quality_issues"]
+        .apply(
+            lambda value:
+            f"{value}; Duplicate annotation"
+            if value
+            else "Duplicate annotation"
+        )
+    )
+
+    print("\nADVANCED PREPROCESSING SUMMARY")
+    print("-" * 50)
+
+    print(f"Total records: {len(data)}")
+
+    print(
+        "Missing values:",
+        int(data[REQUIRED_COLUMNS].isna().sum().sum())
+    )
+
+    print(
+        "Duplicate annotations:",
+        int(duplicate_mask.sum())
+    )
+
+    print(
+        "Records requiring review:",
+        int((data["quality_status"] == "REVIEW REQUIRED").sum())
+    )
+
+    print("\nDisease distribution:")
+
+    print(data["disease_label"].value_counts(dropna=False))
+
+    return data
+
+
+# ============================================================
+# ADVANCED ANNOTATION QUALITY ANALYSIS
+# ============================================================
+
+def analyze_annotation_quality(data):
+
+    validate_schema(data)
+
+    if "disease_label" not in data.columns:
+
+        raise ValueError(
+            "Missing quality analysis columns: ['disease_label']"
+        )
+
+    total_records = len(data)
+
+    # Duplicate analysis
+    duplicate_count = int(
+        data.duplicated(
+            subset=["pot", "side", "leaf"]
+        ).sum()
+    )
+
+    # Confidence validation
+    confidence = pd.to_numeric(
+        data["confidence"],
+        errors="coerce"
+    )
+
+    invalid_confidence_count = int(
+        (
+            confidence.notna()
+            & ~confidence.isin([1, 2])
+        ).sum()
+    )
+
+    missing_confidence_count = int(
+        confidence.isna().sum()
+    )
+
+    # Numeric validation
+    invalid_numeric_count = 0
+
+    for column in ["pot", "leaf"]:
+
+        values = pd.to_numeric(
+            data[column],
+            errors="coerce"
+        )
+
+        minimum, maximum = NUMERIC_RANGES[column]
+
+        invalid_numeric_count += int(
+            (
+                values.isna()
+                | (values < minimum)
+                | (values > maximum)
+            ).sum()
+        )
+
+    # Category validation
+    category_issues = analyze_category_issues(data)
+
+    invalid_category_count = sum(
+        category_issues.values()
+    )
+
+    # Unknown disease labels
+    unknown_labels = int(
+        data["disease_label"].isna().sum()
+    )
+
+    # Missing values
+    total_missing = int(
+        data.isna().sum().sum()
+    )
+
+    total_cells = total_records * len(data.columns)
+
+    missing_percentage = round(
+        total_missing / total_cells * 100,
+        2
+    ) if total_cells else 0
+
+    missing_required_fields = int(
+        data[REQUIRED_COLUMNS]
+        .isna()
+        .any(axis=1)
+        .sum()
+    )
+
+    # Row-level invalid records
+    invalid_rows = (
+        data[REQUIRED_COLUMNS]
+        .isna()
+        .any(axis=1)
+    )
+
+    invalid_rows |= ~confidence.isin([1, 2])
+
+    invalid_rows |= data["disease_label"].isna()
+
+    for column, (minimum, maximum) in NUMERIC_RANGES.items():
+
+        values = pd.to_numeric(
+            data[column],
+            errors="coerce"
+        )
+
+        invalid_rows |= (
+            values.isna()
+            | (values < minimum)
+            | (values > maximum)
+        )
+
+    for column, allowed_values in VALID_CATEGORIES.items():
+
+        invalid_rows |= (
+            data[column].notna()
+            & ~data[column].isin(allowed_values)
+        )
+
+    duplicate_mask = data.duplicated(
+        subset=["pot", "side", "leaf"],
+        keep="first"
+    )
+
+    invalid_rows |= duplicate_mask
+
+    invalid_record_count = int(invalid_rows.sum())
+
+    quality_score = round(
+        max(
+            0,
+            100 - (
+                invalid_record_count
+                / total_records
+                * 100
+            )
+        ),
+        2
+    )
+
+    report = {
+
+        "total_records": total_records,
+
+        "duplicate_annotations": duplicate_count,
+
+        "invalid_confidence_values": invalid_confidence_count,
+
+        "missing_confidence_values": missing_confidence_count,
+
+        "unknown_disease_labels": unknown_labels,
+
+        "invalid_numeric_values": invalid_numeric_count,
+
+        "invalid_category_values": invalid_category_count,
+
+        "invalid_side_values": category_issues["side"],
+
+        "invalid_genotype_values": category_issues["genotype"],
+
+        "invalid_treatment_values": category_issues["treatment"],
+
+        "missing_required_fields": missing_required_fields,
+
+        "total_missing_values": total_missing,
+
+        "missing_percentage": missing_percentage,
+
+        "invalid_records": invalid_record_count,
+
+        "valid_records": total_records - invalid_record_count,
+
+        "validation_status": (
+            "PASS"
+            if invalid_record_count == 0
+            else "REVIEW REQUIRED"
+        ),
+
+        "annotation_quality_score": quality_score
+
+    }
+
+    return report
+
+
+# ============================================================
+# GENERATE DATA QUALITY REPORT
+# ============================================================
+
+def generate_quality_report(data):
+
+    report = analyze_missing_data(data)
 
     output_file = (
         PROCESSED_DIR / "data_quality_report.csv"
@@ -446,9 +625,7 @@ def generate_validation_report(data):
 
     checks = {
 
-        "Schema validation": (
-            "PASS"
-        ),
+        "Schema validation": "PASS",
 
         "Duplicate annotations": (
             "PASS"
@@ -477,11 +654,18 @@ def generate_validation_report(data):
             else "REVIEW"
         ),
 
+        "Category validation": (
+            "PASS"
+            if metrics["invalid_category_values"] == 0
+            else "REVIEW"
+        ),
+
         "Required field validation": (
             "PASS"
             if metrics["missing_required_fields"] == 0
             else "REVIEW"
         )
+
     }
 
     report = pd.DataFrame([
@@ -518,7 +702,6 @@ def generate_validation_report(data):
 
 def save_processed_data(data):
 
-    # Save cleaned annotations
     cleaned_file = (
         PROCESSED_DIR / "leaf_annotations_clean.csv"
     )
@@ -528,7 +711,6 @@ def save_processed_data(data):
         index=False
     )
 
-    # Save high-confidence annotations
     high_confidence = data[
         data["confidence"] == 1
     ].copy()
@@ -543,13 +725,10 @@ def save_processed_data(data):
         index=False
     )
 
-    # Generate column-wise quality report
     generate_quality_report(data)
 
-    # Generate validation report
     generate_validation_report(data)
 
-    # Generate disease summary
     disease_summary = (
         data["disease_label"]
         .value_counts(dropna=False)
@@ -566,7 +745,6 @@ def save_processed_data(data):
         index=False
     )
 
-    # Generate advanced quality metrics
     quality_metrics = analyze_annotation_quality(data)
 
     metrics_file = (
@@ -606,7 +784,7 @@ def main():
     print("=" * 55)
 
     print(
-        "TERRASPECTRA ADVANCED ANNOTATION VALIDATION"
+        "TERRASPECTRA ADVANCED ANNOTATION PREPROCESSING"
     )
 
     print("=" * 55)
