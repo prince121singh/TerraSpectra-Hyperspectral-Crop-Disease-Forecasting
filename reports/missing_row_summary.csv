@@ -1,0 +1,1729 @@
+sensor,pot,genotype,treatment,dpi,missing_count,missing_percentage,missing_pattern
+VNIR,1,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,1,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,1,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,1,EPO_68,Infected,5,1,50.0,D_count
+VNIR,1,EPO_68,Infected,6,1,50.0,D_count
+VNIR,1,EPO_68,Infected,7,1,50.0,D_count
+VNIR,1,EPO_68,Infected,8,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,10,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,11,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,12,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,13,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,14,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,15,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,16,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,17,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,18,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,19,2,100.0,G_count + D_count
+VNIR,1,EPO_68,Infected,20,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,2,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,2,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,2,EPO_68,Infected,5,1,50.0,G_count
+VNIR,2,EPO_68,Infected,6,1,50.0,G_count
+VNIR,2,EPO_68,Infected,7,1,50.0,G_count
+VNIR,2,EPO_68,Infected,8,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,10,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,11,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,12,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,13,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,14,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,15,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,16,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,17,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,18,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,19,2,100.0,G_count + D_count
+VNIR,2,EPO_68,Infected,20,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,3,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,3,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,3,EPO_68,Infected,5,1,50.0,G_count
+VNIR,3,EPO_68,Infected,6,1,50.0,G_count
+VNIR,3,EPO_68,Infected,7,1,50.0,G_count
+VNIR,3,EPO_68,Infected,8,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,10,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,11,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,12,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,13,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,14,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,15,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,16,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,17,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,18,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,19,2,100.0,G_count + D_count
+VNIR,3,EPO_68,Infected,20,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,4,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,4,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,4,EPO_68,Non-infected,5,1,50.0,D_count
+VNIR,4,EPO_68,Non-infected,6,1,50.0,D_count
+VNIR,4,EPO_68,Non-infected,7,1,50.0,D_count
+VNIR,4,EPO_68,Non-infected,8,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,10,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,11,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,12,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,13,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,14,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,15,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,16,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,17,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,18,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,19,2,100.0,G_count + D_count
+VNIR,4,EPO_68,Non-infected,20,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,5,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,5,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,5,EPO_68,Non-infected,5,1,50.0,G_count
+VNIR,5,EPO_68,Non-infected,6,1,50.0,G_count
+VNIR,5,EPO_68,Non-infected,7,1,50.0,G_count
+VNIR,5,EPO_68,Non-infected,8,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,10,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,11,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,12,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,13,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,14,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,15,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,16,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,17,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,18,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,19,2,100.0,G_count + D_count
+VNIR,5,EPO_68,Non-infected,20,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,6,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,6,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,6,EPO_68,Non-infected,5,1,50.0,G_count
+VNIR,6,EPO_68,Non-infected,6,1,50.0,G_count
+VNIR,6,EPO_68,Non-infected,7,1,50.0,G_count
+VNIR,6,EPO_68,Non-infected,8,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,10,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,11,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,12,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,13,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,14,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,15,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,16,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,17,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,18,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,19,2,100.0,G_count + D_count
+VNIR,6,EPO_68,Non-infected,20,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,7,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,7,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,7,EPO_67,Infected,5,1,50.0,G_count
+VNIR,7,EPO_67,Infected,6,1,50.0,G_count
+VNIR,7,EPO_67,Infected,7,1,50.0,G_count
+VNIR,7,EPO_67,Infected,8,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,10,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,11,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,12,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,13,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,14,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,15,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,16,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,17,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,18,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,19,2,100.0,G_count + D_count
+VNIR,7,EPO_67,Infected,20,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,8,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,8,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,8,EPO_67,Infected,5,1,50.0,G_count
+VNIR,8,EPO_67,Infected,6,1,50.0,G_count
+VNIR,8,EPO_67,Infected,7,1,50.0,G_count
+VNIR,8,EPO_67,Infected,8,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,10,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,11,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,12,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,13,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,14,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,15,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,16,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,17,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,18,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,19,2,100.0,G_count + D_count
+VNIR,8,EPO_67,Infected,20,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,9,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,9,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,9,EPO_67,Infected,5,1,50.0,G_count
+VNIR,9,EPO_67,Infected,6,1,50.0,G_count
+VNIR,9,EPO_67,Infected,7,1,50.0,G_count
+VNIR,9,EPO_67,Infected,8,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,10,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,11,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,12,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,13,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,14,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,15,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,16,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,17,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,18,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,19,2,100.0,G_count + D_count
+VNIR,9,EPO_67,Infected,20,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,10,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,10,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,10,EPO_67,Non-infected,5,1,50.0,D_count
+VNIR,10,EPO_67,Non-infected,6,1,50.0,D_count
+VNIR,10,EPO_67,Non-infected,7,1,50.0,D_count
+VNIR,10,EPO_67,Non-infected,8,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,10,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,11,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,12,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,13,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,14,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,15,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,16,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,17,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,18,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,19,2,100.0,G_count + D_count
+VNIR,10,EPO_67,Non-infected,20,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,11,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,11,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,11,EPO_67,Non-infected,5,1,50.0,G_count
+VNIR,11,EPO_67,Non-infected,6,1,50.0,G_count
+VNIR,11,EPO_67,Non-infected,7,1,50.0,G_count
+VNIR,11,EPO_67,Non-infected,8,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,10,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,11,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,12,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,13,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,14,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,15,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,16,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,17,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,18,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,19,2,100.0,G_count + D_count
+VNIR,11,EPO_67,Non-infected,20,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,12,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,12,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,12,EPO_67,Non-infected,5,1,50.0,G_count
+VNIR,12,EPO_67,Non-infected,6,1,50.0,G_count
+VNIR,12,EPO_67,Non-infected,7,1,50.0,G_count
+VNIR,12,EPO_67,Non-infected,8,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,10,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,11,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,12,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,13,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,14,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,15,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,16,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,17,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,18,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,19,2,100.0,G_count + D_count
+VNIR,12,EPO_67,Non-infected,20,2,100.0,G_count + D_count
+VNIR,13,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,13,EPO_68,Infected,11,1,50.0,D_count
+VNIR,13,EPO_68,Infected,12,1,50.0,D_count
+VNIR,13,EPO_68,Infected,13,1,50.0,D_count
+VNIR,13,EPO_68,Infected,14,1,50.0,D_count
+VNIR,13,EPO_68,Infected,15,1,50.0,D_count
+VNIR,13,EPO_68,Infected,16,1,50.0,D_count
+VNIR,13,EPO_68,Infected,17,1,50.0,D_count
+VNIR,13,EPO_68,Infected,18,1,50.0,D_count
+VNIR,13,EPO_68,Infected,19,1,50.0,D_count
+VNIR,13,EPO_68,Infected,20,1,50.0,D_count
+VNIR,14,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,14,EPO_68,Infected,11,1,50.0,D_count
+VNIR,14,EPO_68,Infected,12,1,50.0,D_count
+VNIR,14,EPO_68,Infected,13,1,50.0,D_count
+VNIR,14,EPO_68,Infected,14,1,50.0,D_count
+VNIR,14,EPO_68,Infected,15,1,50.0,D_count
+VNIR,14,EPO_68,Infected,16,1,50.0,D_count
+VNIR,14,EPO_68,Infected,17,1,50.0,D_count
+VNIR,14,EPO_68,Infected,18,1,50.0,D_count
+VNIR,14,EPO_68,Infected,19,1,50.0,D_count
+VNIR,14,EPO_68,Infected,20,1,50.0,D_count
+VNIR,15,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,15,EPO_68,Infected,11,1,50.0,D_count
+VNIR,15,EPO_68,Infected,12,1,50.0,D_count
+VNIR,15,EPO_68,Infected,13,1,50.0,D_count
+VNIR,15,EPO_68,Infected,14,1,50.0,D_count
+VNIR,15,EPO_68,Infected,15,1,50.0,D_count
+VNIR,15,EPO_68,Infected,16,1,50.0,D_count
+VNIR,15,EPO_68,Infected,17,1,50.0,D_count
+VNIR,15,EPO_68,Infected,18,1,50.0,D_count
+VNIR,15,EPO_68,Infected,19,1,50.0,D_count
+VNIR,15,EPO_68,Infected,20,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,16,EPO_68,Non-infected,11,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,12,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,13,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,14,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,15,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,16,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,17,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,16,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,17,EPO_68,Non-infected,11,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,12,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,13,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,14,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,15,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,16,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,17,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,17,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,18,EPO_68,Non-infected,11,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,12,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,13,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,14,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,15,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,16,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,17,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,18,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,19,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,19,EPO_67,Infected,11,1,50.0,D_count
+VNIR,19,EPO_67,Infected,12,1,50.0,D_count
+VNIR,19,EPO_67,Infected,13,1,50.0,D_count
+VNIR,19,EPO_67,Infected,14,1,50.0,D_count
+VNIR,19,EPO_67,Infected,15,1,50.0,D_count
+VNIR,19,EPO_67,Infected,16,1,50.0,D_count
+VNIR,19,EPO_67,Infected,17,1,50.0,D_count
+VNIR,19,EPO_67,Infected,18,1,50.0,D_count
+VNIR,19,EPO_67,Infected,19,1,50.0,D_count
+VNIR,19,EPO_67,Infected,20,1,50.0,D_count
+VNIR,20,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,20,EPO_67,Infected,11,1,50.0,D_count
+VNIR,20,EPO_67,Infected,12,1,50.0,D_count
+VNIR,20,EPO_67,Infected,13,1,50.0,D_count
+VNIR,20,EPO_67,Infected,14,1,50.0,D_count
+VNIR,20,EPO_67,Infected,15,1,50.0,D_count
+VNIR,20,EPO_67,Infected,16,1,50.0,D_count
+VNIR,20,EPO_67,Infected,17,1,50.0,D_count
+VNIR,20,EPO_67,Infected,18,1,50.0,D_count
+VNIR,20,EPO_67,Infected,19,1,50.0,D_count
+VNIR,20,EPO_67,Infected,20,1,50.0,D_count
+VNIR,21,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,21,EPO_67,Infected,11,1,50.0,D_count
+VNIR,21,EPO_67,Infected,12,1,50.0,D_count
+VNIR,21,EPO_67,Infected,13,1,50.0,D_count
+VNIR,21,EPO_67,Infected,14,1,50.0,D_count
+VNIR,21,EPO_67,Infected,15,1,50.0,D_count
+VNIR,21,EPO_67,Infected,16,1,50.0,D_count
+VNIR,21,EPO_67,Infected,17,1,50.0,D_count
+VNIR,21,EPO_67,Infected,18,1,50.0,D_count
+VNIR,21,EPO_67,Infected,19,1,50.0,D_count
+VNIR,21,EPO_67,Infected,20,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,22,EPO_67,Non-infected,11,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,12,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,13,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,14,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,15,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,16,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,17,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,22,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,23,EPO_67,Non-infected,11,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,12,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,13,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,14,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,15,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,16,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,17,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,23,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,24,EPO_67,Non-infected,11,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,12,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,13,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,14,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,15,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,16,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,17,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,24,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,25,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,11,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,12,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,13,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,14,0,0.0,No missing values
+VNIR,25,EPO_68,Infected,15,1,50.0,D_count
+VNIR,25,EPO_68,Infected,16,1,50.0,D_count
+VNIR,25,EPO_68,Infected,17,1,50.0,D_count
+VNIR,25,EPO_68,Infected,18,1,50.0,D_count
+VNIR,25,EPO_68,Infected,19,1,50.0,D_count
+VNIR,25,EPO_68,Infected,20,1,50.0,D_count
+VNIR,26,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,11,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,12,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,13,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,14,0,0.0,No missing values
+VNIR,26,EPO_68,Infected,15,1,50.0,D_count
+VNIR,26,EPO_68,Infected,16,1,50.0,D_count
+VNIR,26,EPO_68,Infected,17,1,50.0,D_count
+VNIR,26,EPO_68,Infected,18,1,50.0,D_count
+VNIR,26,EPO_68,Infected,19,1,50.0,D_count
+VNIR,26,EPO_68,Infected,20,1,50.0,D_count
+VNIR,27,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,11,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,12,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,13,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,14,0,0.0,No missing values
+VNIR,27,EPO_68,Infected,15,1,50.0,D_count
+VNIR,27,EPO_68,Infected,16,1,50.0,D_count
+VNIR,27,EPO_68,Infected,17,1,50.0,D_count
+VNIR,27,EPO_68,Infected,18,1,50.0,D_count
+VNIR,27,EPO_68,Infected,19,1,50.0,D_count
+VNIR,27,EPO_68,Infected,20,1,50.0,D_count
+VNIR,28,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,11,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,12,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,13,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,14,0,0.0,No missing values
+VNIR,28,EPO_68,Non-infected,15,1,50.0,D_count
+VNIR,28,EPO_68,Non-infected,16,1,50.0,D_count
+VNIR,28,EPO_68,Non-infected,17,1,50.0,D_count
+VNIR,28,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,28,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,28,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,29,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,11,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,12,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,13,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,14,0,0.0,No missing values
+VNIR,29,EPO_68,Non-infected,15,1,50.0,D_count
+VNIR,29,EPO_68,Non-infected,16,1,50.0,D_count
+VNIR,29,EPO_68,Non-infected,17,1,50.0,D_count
+VNIR,29,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,29,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,29,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,30,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,11,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,12,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,13,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,14,0,0.0,No missing values
+VNIR,30,EPO_68,Non-infected,15,1,50.0,D_count
+VNIR,30,EPO_68,Non-infected,16,1,50.0,D_count
+VNIR,30,EPO_68,Non-infected,17,1,50.0,D_count
+VNIR,30,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,30,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,30,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,31,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,11,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,12,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,13,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,14,0,0.0,No missing values
+VNIR,31,EPO_67,Infected,15,1,50.0,D_count
+VNIR,31,EPO_67,Infected,16,1,50.0,D_count
+VNIR,31,EPO_67,Infected,17,1,50.0,D_count
+VNIR,31,EPO_67,Infected,18,1,50.0,D_count
+VNIR,31,EPO_67,Infected,19,1,50.0,D_count
+VNIR,31,EPO_67,Infected,20,1,50.0,D_count
+VNIR,32,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,11,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,12,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,13,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,14,0,0.0,No missing values
+VNIR,32,EPO_67,Infected,15,1,50.0,D_count
+VNIR,32,EPO_67,Infected,16,1,50.0,D_count
+VNIR,32,EPO_67,Infected,17,1,50.0,D_count
+VNIR,32,EPO_67,Infected,18,1,50.0,D_count
+VNIR,32,EPO_67,Infected,19,1,50.0,D_count
+VNIR,32,EPO_67,Infected,20,1,50.0,D_count
+VNIR,33,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,11,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,12,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,13,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,14,0,0.0,No missing values
+VNIR,33,EPO_67,Infected,15,1,50.0,D_count
+VNIR,33,EPO_67,Infected,16,1,50.0,D_count
+VNIR,33,EPO_67,Infected,17,1,50.0,D_count
+VNIR,33,EPO_67,Infected,18,1,50.0,D_count
+VNIR,33,EPO_67,Infected,19,1,50.0,D_count
+VNIR,33,EPO_67,Infected,20,1,50.0,D_count
+VNIR,34,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,11,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,12,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,13,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,14,0,0.0,No missing values
+VNIR,34,EPO_67,Non-infected,15,1,50.0,D_count
+VNIR,34,EPO_67,Non-infected,16,1,50.0,D_count
+VNIR,34,EPO_67,Non-infected,17,1,50.0,D_count
+VNIR,34,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,34,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,34,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,35,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,11,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,12,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,13,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,14,0,0.0,No missing values
+VNIR,35,EPO_67,Non-infected,15,1,50.0,D_count
+VNIR,35,EPO_67,Non-infected,16,1,50.0,D_count
+VNIR,35,EPO_67,Non-infected,17,1,50.0,D_count
+VNIR,35,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,35,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,35,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,36,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,11,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,12,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,13,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,14,0,0.0,No missing values
+VNIR,36,EPO_67,Non-infected,15,1,50.0,D_count
+VNIR,36,EPO_67,Non-infected,16,1,50.0,D_count
+VNIR,36,EPO_67,Non-infected,17,1,50.0,D_count
+VNIR,36,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,36,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,36,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,37,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,11,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,12,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,13,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,14,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,15,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,16,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,17,0,0.0,No missing values
+VNIR,37,EPO_68,Infected,18,1,50.0,D_count
+VNIR,37,EPO_68,Infected,19,1,50.0,D_count
+VNIR,37,EPO_68,Infected,20,1,50.0,D_count
+VNIR,38,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,11,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,12,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,13,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,14,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,15,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,16,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,17,0,0.0,No missing values
+VNIR,38,EPO_68,Infected,18,1,50.0,D_count
+VNIR,38,EPO_68,Infected,19,1,50.0,D_count
+VNIR,38,EPO_68,Infected,20,1,50.0,D_count
+VNIR,39,EPO_68,Infected,-1,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,0,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,4,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,5,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,6,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,7,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,8,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,10,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,11,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,12,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,13,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,14,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,15,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,16,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,17,0,0.0,No missing values
+VNIR,39,EPO_68,Infected,18,1,50.0,D_count
+VNIR,39,EPO_68,Infected,19,1,50.0,D_count
+VNIR,39,EPO_68,Infected,20,1,50.0,D_count
+VNIR,40,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,11,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,12,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,13,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,14,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,15,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,16,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,17,0,0.0,No missing values
+VNIR,40,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,40,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,40,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,41,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,11,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,12,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,13,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,14,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,15,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,16,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,17,0,0.0,No missing values
+VNIR,41,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,41,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,41,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,42,EPO_68,Non-infected,-1,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,0,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,4,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,5,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,6,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,7,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,8,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,10,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,11,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,12,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,13,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,14,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,15,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,16,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,17,0,0.0,No missing values
+VNIR,42,EPO_68,Non-infected,18,1,50.0,D_count
+VNIR,42,EPO_68,Non-infected,19,1,50.0,D_count
+VNIR,42,EPO_68,Non-infected,20,1,50.0,D_count
+VNIR,43,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,11,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,12,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,13,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,14,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,15,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,16,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,17,0,0.0,No missing values
+VNIR,43,EPO_67,Infected,18,1,50.0,D_count
+VNIR,43,EPO_67,Infected,19,1,50.0,D_count
+VNIR,43,EPO_67,Infected,20,1,50.0,D_count
+VNIR,44,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,11,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,12,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,13,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,14,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,15,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,16,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,17,0,0.0,No missing values
+VNIR,44,EPO_67,Infected,18,1,50.0,D_count
+VNIR,44,EPO_67,Infected,19,1,50.0,D_count
+VNIR,44,EPO_67,Infected,20,1,50.0,D_count
+VNIR,45,EPO_67,Infected,-1,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,0,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,4,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,5,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,6,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,7,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,8,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,10,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,11,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,12,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,13,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,14,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,15,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,16,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,17,0,0.0,No missing values
+VNIR,45,EPO_67,Infected,18,1,50.0,D_count
+VNIR,45,EPO_67,Infected,19,1,50.0,D_count
+VNIR,45,EPO_67,Infected,20,1,50.0,D_count
+VNIR,46,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,11,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,12,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,13,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,14,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,15,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,16,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,17,0,0.0,No missing values
+VNIR,46,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,46,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,46,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,47,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,10,1,50.0,G_count
+VNIR,47,EPO_67,Non-infected,11,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,12,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,13,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,14,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,15,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,16,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,17,0,0.0,No missing values
+VNIR,47,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,47,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,47,EPO_67,Non-infected,20,1,50.0,D_count
+VNIR,48,EPO_67,Non-infected,-1,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,0,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,4,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,5,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,6,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,7,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,8,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,10,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,11,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,12,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,13,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,14,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,15,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,16,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,17,0,0.0,No missing values
+VNIR,48,EPO_67,Non-infected,18,1,50.0,D_count
+VNIR,48,EPO_67,Non-infected,19,1,50.0,D_count
+VNIR,48,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,1,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,1,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,1,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,1,EPO_68,Infected,5,1,50.0,D_count
+SWIR,1,EPO_68,Infected,6,1,50.0,D_count
+SWIR,1,EPO_68,Infected,7,1,50.0,D_count
+SWIR,1,EPO_68,Infected,8,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,10,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,11,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,12,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,13,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,14,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,15,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,16,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,17,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,18,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,19,2,100.0,G_count + D_count
+SWIR,1,EPO_68,Infected,20,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,2,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,2,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,2,EPO_68,Infected,5,1,50.0,G_count
+SWIR,2,EPO_68,Infected,6,1,50.0,G_count
+SWIR,2,EPO_68,Infected,7,1,50.0,G_count
+SWIR,2,EPO_68,Infected,8,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,10,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,11,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,12,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,13,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,14,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,15,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,16,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,17,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,18,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,19,2,100.0,G_count + D_count
+SWIR,2,EPO_68,Infected,20,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,3,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,3,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,3,EPO_68,Infected,5,1,50.0,G_count
+SWIR,3,EPO_68,Infected,6,1,50.0,G_count
+SWIR,3,EPO_68,Infected,7,1,50.0,G_count
+SWIR,3,EPO_68,Infected,8,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,10,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,11,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,12,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,13,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,14,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,15,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,16,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,17,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,18,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,19,2,100.0,G_count + D_count
+SWIR,3,EPO_68,Infected,20,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,4,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,4,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,4,EPO_68,Non-infected,5,1,50.0,D_count
+SWIR,4,EPO_68,Non-infected,6,1,50.0,D_count
+SWIR,4,EPO_68,Non-infected,7,1,50.0,D_count
+SWIR,4,EPO_68,Non-infected,8,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,10,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,11,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,12,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,13,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,14,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,15,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,16,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,17,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,18,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,19,2,100.0,G_count + D_count
+SWIR,4,EPO_68,Non-infected,20,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,5,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,5,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,5,EPO_68,Non-infected,5,1,50.0,G_count
+SWIR,5,EPO_68,Non-infected,6,1,50.0,G_count
+SWIR,5,EPO_68,Non-infected,7,1,50.0,G_count
+SWIR,5,EPO_68,Non-infected,8,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,10,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,11,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,12,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,13,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,14,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,15,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,16,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,17,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,18,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,19,2,100.0,G_count + D_count
+SWIR,5,EPO_68,Non-infected,20,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,6,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,6,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,6,EPO_68,Non-infected,5,1,50.0,G_count
+SWIR,6,EPO_68,Non-infected,6,1,50.0,G_count
+SWIR,6,EPO_68,Non-infected,7,1,50.0,G_count
+SWIR,6,EPO_68,Non-infected,8,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,10,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,11,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,12,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,13,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,14,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,15,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,16,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,17,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,18,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,19,2,100.0,G_count + D_count
+SWIR,6,EPO_68,Non-infected,20,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,7,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,7,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,7,EPO_67,Infected,5,1,50.0,G_count
+SWIR,7,EPO_67,Infected,6,1,50.0,G_count
+SWIR,7,EPO_67,Infected,7,1,50.0,G_count
+SWIR,7,EPO_67,Infected,8,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,10,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,11,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,12,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,13,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,14,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,15,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,16,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,17,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,18,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,19,2,100.0,G_count + D_count
+SWIR,7,EPO_67,Infected,20,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,8,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,8,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,8,EPO_67,Infected,5,1,50.0,G_count
+SWIR,8,EPO_67,Infected,6,1,50.0,G_count
+SWIR,8,EPO_67,Infected,7,1,50.0,G_count
+SWIR,8,EPO_67,Infected,8,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,10,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,11,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,12,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,13,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,14,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,15,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,16,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,17,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,18,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,19,2,100.0,G_count + D_count
+SWIR,8,EPO_67,Infected,20,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,9,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,9,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,9,EPO_67,Infected,5,1,50.0,G_count
+SWIR,9,EPO_67,Infected,6,1,50.0,G_count
+SWIR,9,EPO_67,Infected,7,1,50.0,G_count
+SWIR,9,EPO_67,Infected,8,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,10,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,11,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,12,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,13,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,14,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,15,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,16,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,17,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,18,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,19,2,100.0,G_count + D_count
+SWIR,9,EPO_67,Infected,20,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,10,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,10,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,10,EPO_67,Non-infected,5,1,50.0,D_count
+SWIR,10,EPO_67,Non-infected,6,1,50.0,D_count
+SWIR,10,EPO_67,Non-infected,7,1,50.0,D_count
+SWIR,10,EPO_67,Non-infected,8,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,10,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,11,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,12,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,13,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,14,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,15,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,16,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,17,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,18,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,19,2,100.0,G_count + D_count
+SWIR,10,EPO_67,Non-infected,20,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,11,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,11,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,11,EPO_67,Non-infected,5,1,50.0,G_count
+SWIR,11,EPO_67,Non-infected,6,1,50.0,G_count
+SWIR,11,EPO_67,Non-infected,7,1,50.0,G_count
+SWIR,11,EPO_67,Non-infected,8,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,10,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,11,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,12,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,13,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,14,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,15,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,16,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,17,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,18,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,19,2,100.0,G_count + D_count
+SWIR,11,EPO_67,Non-infected,20,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,12,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,12,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,12,EPO_67,Non-infected,5,1,50.0,G_count
+SWIR,12,EPO_67,Non-infected,6,1,50.0,G_count
+SWIR,12,EPO_67,Non-infected,7,1,50.0,G_count
+SWIR,12,EPO_67,Non-infected,8,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,10,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,11,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,12,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,13,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,14,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,15,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,16,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,17,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,18,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,19,2,100.0,G_count + D_count
+SWIR,12,EPO_67,Non-infected,20,2,100.0,G_count + D_count
+SWIR,13,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,13,EPO_68,Infected,11,1,50.0,D_count
+SWIR,13,EPO_68,Infected,12,1,50.0,D_count
+SWIR,13,EPO_68,Infected,13,1,50.0,D_count
+SWIR,13,EPO_68,Infected,14,1,50.0,D_count
+SWIR,13,EPO_68,Infected,15,1,50.0,D_count
+SWIR,13,EPO_68,Infected,16,1,50.0,D_count
+SWIR,13,EPO_68,Infected,17,1,50.0,D_count
+SWIR,13,EPO_68,Infected,18,1,50.0,D_count
+SWIR,13,EPO_68,Infected,19,1,50.0,D_count
+SWIR,13,EPO_68,Infected,20,1,50.0,D_count
+SWIR,14,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,14,EPO_68,Infected,11,1,50.0,D_count
+SWIR,14,EPO_68,Infected,12,1,50.0,D_count
+SWIR,14,EPO_68,Infected,13,1,50.0,D_count
+SWIR,14,EPO_68,Infected,14,1,50.0,D_count
+SWIR,14,EPO_68,Infected,15,1,50.0,D_count
+SWIR,14,EPO_68,Infected,16,1,50.0,D_count
+SWIR,14,EPO_68,Infected,17,1,50.0,D_count
+SWIR,14,EPO_68,Infected,18,1,50.0,D_count
+SWIR,14,EPO_68,Infected,19,1,50.0,D_count
+SWIR,14,EPO_68,Infected,20,1,50.0,D_count
+SWIR,15,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,15,EPO_68,Infected,11,1,50.0,D_count
+SWIR,15,EPO_68,Infected,12,1,50.0,D_count
+SWIR,15,EPO_68,Infected,13,1,50.0,D_count
+SWIR,15,EPO_68,Infected,14,1,50.0,D_count
+SWIR,15,EPO_68,Infected,15,1,50.0,D_count
+SWIR,15,EPO_68,Infected,16,1,50.0,D_count
+SWIR,15,EPO_68,Infected,17,1,50.0,D_count
+SWIR,15,EPO_68,Infected,18,1,50.0,D_count
+SWIR,15,EPO_68,Infected,19,1,50.0,D_count
+SWIR,15,EPO_68,Infected,20,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,16,EPO_68,Non-infected,11,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,12,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,13,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,14,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,15,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,16,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,17,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,16,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,17,EPO_68,Non-infected,11,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,12,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,13,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,14,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,15,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,16,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,17,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,17,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,18,EPO_68,Non-infected,11,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,12,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,13,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,14,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,15,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,16,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,17,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,18,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,19,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,19,EPO_67,Infected,11,1,50.0,D_count
+SWIR,19,EPO_67,Infected,12,1,50.0,D_count
+SWIR,19,EPO_67,Infected,13,1,50.0,D_count
+SWIR,19,EPO_67,Infected,14,1,50.0,D_count
+SWIR,19,EPO_67,Infected,15,1,50.0,D_count
+SWIR,19,EPO_67,Infected,16,1,50.0,D_count
+SWIR,19,EPO_67,Infected,17,1,50.0,D_count
+SWIR,19,EPO_67,Infected,18,1,50.0,D_count
+SWIR,19,EPO_67,Infected,19,1,50.0,D_count
+SWIR,19,EPO_67,Infected,20,1,50.0,D_count
+SWIR,20,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,20,EPO_67,Infected,11,1,50.0,D_count
+SWIR,20,EPO_67,Infected,12,1,50.0,D_count
+SWIR,20,EPO_67,Infected,13,1,50.0,D_count
+SWIR,20,EPO_67,Infected,14,1,50.0,D_count
+SWIR,20,EPO_67,Infected,15,1,50.0,D_count
+SWIR,20,EPO_67,Infected,16,1,50.0,D_count
+SWIR,20,EPO_67,Infected,17,1,50.0,D_count
+SWIR,20,EPO_67,Infected,18,1,50.0,D_count
+SWIR,20,EPO_67,Infected,19,1,50.0,D_count
+SWIR,20,EPO_67,Infected,20,1,50.0,D_count
+SWIR,21,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,21,EPO_67,Infected,11,1,50.0,D_count
+SWIR,21,EPO_67,Infected,12,1,50.0,D_count
+SWIR,21,EPO_67,Infected,13,1,50.0,D_count
+SWIR,21,EPO_67,Infected,14,1,50.0,D_count
+SWIR,21,EPO_67,Infected,15,1,50.0,D_count
+SWIR,21,EPO_67,Infected,16,1,50.0,D_count
+SWIR,21,EPO_67,Infected,17,1,50.0,D_count
+SWIR,21,EPO_67,Infected,18,1,50.0,D_count
+SWIR,21,EPO_67,Infected,19,1,50.0,D_count
+SWIR,21,EPO_67,Infected,20,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,22,EPO_67,Non-infected,11,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,12,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,13,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,14,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,15,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,16,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,17,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,22,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,23,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,23,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,23,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,23,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,23,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,23,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,23,EPO_67,Non-infected,10,1,50.0,G_count
+SWIR,23,EPO_67,Non-infected,11,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,12,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,13,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,14,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,15,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,16,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,17,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,23,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,24,EPO_67,Non-infected,11,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,12,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,13,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,14,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,15,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,16,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,17,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,24,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,25,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,11,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,12,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,13,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,14,0,0.0,No missing values
+SWIR,25,EPO_68,Infected,15,1,50.0,D_count
+SWIR,25,EPO_68,Infected,16,1,50.0,D_count
+SWIR,25,EPO_68,Infected,17,1,50.0,D_count
+SWIR,25,EPO_68,Infected,18,1,50.0,D_count
+SWIR,25,EPO_68,Infected,19,1,50.0,D_count
+SWIR,25,EPO_68,Infected,20,1,50.0,D_count
+SWIR,26,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,11,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,12,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,13,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,14,0,0.0,No missing values
+SWIR,26,EPO_68,Infected,15,1,50.0,D_count
+SWIR,26,EPO_68,Infected,16,1,50.0,D_count
+SWIR,26,EPO_68,Infected,17,1,50.0,D_count
+SWIR,26,EPO_68,Infected,18,1,50.0,D_count
+SWIR,26,EPO_68,Infected,19,1,50.0,D_count
+SWIR,26,EPO_68,Infected,20,1,50.0,D_count
+SWIR,27,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,11,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,12,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,13,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,14,0,0.0,No missing values
+SWIR,27,EPO_68,Infected,15,1,50.0,D_count
+SWIR,27,EPO_68,Infected,16,1,50.0,D_count
+SWIR,27,EPO_68,Infected,17,1,50.0,D_count
+SWIR,27,EPO_68,Infected,18,1,50.0,D_count
+SWIR,27,EPO_68,Infected,19,1,50.0,D_count
+SWIR,27,EPO_68,Infected,20,1,50.0,D_count
+SWIR,28,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,11,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,12,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,13,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,14,0,0.0,No missing values
+SWIR,28,EPO_68,Non-infected,15,1,50.0,D_count
+SWIR,28,EPO_68,Non-infected,16,1,50.0,D_count
+SWIR,28,EPO_68,Non-infected,17,1,50.0,D_count
+SWIR,28,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,28,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,28,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,29,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,11,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,12,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,13,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,14,0,0.0,No missing values
+SWIR,29,EPO_68,Non-infected,15,1,50.0,D_count
+SWIR,29,EPO_68,Non-infected,16,1,50.0,D_count
+SWIR,29,EPO_68,Non-infected,17,1,50.0,D_count
+SWIR,29,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,29,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,29,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,30,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,11,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,12,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,13,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,14,0,0.0,No missing values
+SWIR,30,EPO_68,Non-infected,15,1,50.0,D_count
+SWIR,30,EPO_68,Non-infected,16,1,50.0,D_count
+SWIR,30,EPO_68,Non-infected,17,1,50.0,D_count
+SWIR,30,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,30,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,30,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,31,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,11,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,12,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,13,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,14,0,0.0,No missing values
+SWIR,31,EPO_67,Infected,15,1,50.0,D_count
+SWIR,31,EPO_67,Infected,16,1,50.0,D_count
+SWIR,31,EPO_67,Infected,17,1,50.0,D_count
+SWIR,31,EPO_67,Infected,18,1,50.0,D_count
+SWIR,31,EPO_67,Infected,19,1,50.0,D_count
+SWIR,31,EPO_67,Infected,20,1,50.0,D_count
+SWIR,32,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,11,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,12,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,13,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,14,0,0.0,No missing values
+SWIR,32,EPO_67,Infected,15,1,50.0,D_count
+SWIR,32,EPO_67,Infected,16,1,50.0,D_count
+SWIR,32,EPO_67,Infected,17,1,50.0,D_count
+SWIR,32,EPO_67,Infected,18,1,50.0,D_count
+SWIR,32,EPO_67,Infected,19,1,50.0,D_count
+SWIR,32,EPO_67,Infected,20,1,50.0,D_count
+SWIR,33,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,11,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,12,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,13,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,14,0,0.0,No missing values
+SWIR,33,EPO_67,Infected,15,1,50.0,D_count
+SWIR,33,EPO_67,Infected,16,1,50.0,D_count
+SWIR,33,EPO_67,Infected,17,1,50.0,D_count
+SWIR,33,EPO_67,Infected,18,1,50.0,D_count
+SWIR,33,EPO_67,Infected,19,1,50.0,D_count
+SWIR,33,EPO_67,Infected,20,1,50.0,D_count
+SWIR,34,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,11,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,12,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,13,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,14,0,0.0,No missing values
+SWIR,34,EPO_67,Non-infected,15,1,50.0,D_count
+SWIR,34,EPO_67,Non-infected,16,1,50.0,D_count
+SWIR,34,EPO_67,Non-infected,17,1,50.0,D_count
+SWIR,34,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,34,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,34,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,35,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,11,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,12,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,13,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,14,0,0.0,No missing values
+SWIR,35,EPO_67,Non-infected,15,1,50.0,D_count
+SWIR,35,EPO_67,Non-infected,16,1,50.0,D_count
+SWIR,35,EPO_67,Non-infected,17,1,50.0,D_count
+SWIR,35,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,35,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,35,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,36,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,11,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,12,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,13,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,14,0,0.0,No missing values
+SWIR,36,EPO_67,Non-infected,15,1,50.0,D_count
+SWIR,36,EPO_67,Non-infected,16,1,50.0,D_count
+SWIR,36,EPO_67,Non-infected,17,1,50.0,D_count
+SWIR,36,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,36,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,36,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,37,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,11,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,12,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,13,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,14,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,15,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,16,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,17,0,0.0,No missing values
+SWIR,37,EPO_68,Infected,18,1,50.0,D_count
+SWIR,37,EPO_68,Infected,19,1,50.0,D_count
+SWIR,37,EPO_68,Infected,20,1,50.0,D_count
+SWIR,38,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,11,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,12,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,13,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,14,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,15,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,16,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,17,0,0.0,No missing values
+SWIR,38,EPO_68,Infected,18,1,50.0,D_count
+SWIR,38,EPO_68,Infected,19,1,50.0,D_count
+SWIR,38,EPO_68,Infected,20,1,50.0,D_count
+SWIR,39,EPO_68,Infected,-1,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,0,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,4,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,5,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,6,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,7,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,8,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,10,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,11,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,12,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,13,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,14,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,15,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,16,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,17,0,0.0,No missing values
+SWIR,39,EPO_68,Infected,18,1,50.0,D_count
+SWIR,39,EPO_68,Infected,19,1,50.0,D_count
+SWIR,39,EPO_68,Infected,20,1,50.0,D_count
+SWIR,40,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,11,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,12,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,13,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,14,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,15,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,16,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,17,0,0.0,No missing values
+SWIR,40,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,40,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,40,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,41,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,11,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,12,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,13,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,14,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,15,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,16,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,17,0,0.0,No missing values
+SWIR,41,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,41,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,41,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,42,EPO_68,Non-infected,-1,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,0,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,4,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,5,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,6,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,7,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,8,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,10,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,11,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,12,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,13,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,14,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,15,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,16,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,17,0,0.0,No missing values
+SWIR,42,EPO_68,Non-infected,18,1,50.0,D_count
+SWIR,42,EPO_68,Non-infected,19,1,50.0,D_count
+SWIR,42,EPO_68,Non-infected,20,1,50.0,D_count
+SWIR,43,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,11,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,12,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,13,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,14,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,15,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,16,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,17,0,0.0,No missing values
+SWIR,43,EPO_67,Infected,18,1,50.0,D_count
+SWIR,43,EPO_67,Infected,19,1,50.0,D_count
+SWIR,43,EPO_67,Infected,20,1,50.0,D_count
+SWIR,44,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,11,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,12,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,13,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,14,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,15,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,16,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,17,0,0.0,No missing values
+SWIR,44,EPO_67,Infected,18,1,50.0,D_count
+SWIR,44,EPO_67,Infected,19,1,50.0,D_count
+SWIR,44,EPO_67,Infected,20,1,50.0,D_count
+SWIR,45,EPO_67,Infected,-1,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,0,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,4,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,5,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,6,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,7,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,8,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,10,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,11,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,12,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,13,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,14,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,15,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,16,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,17,0,0.0,No missing values
+SWIR,45,EPO_67,Infected,18,1,50.0,D_count
+SWIR,45,EPO_67,Infected,19,1,50.0,D_count
+SWIR,45,EPO_67,Infected,20,1,50.0,D_count
+SWIR,46,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,11,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,12,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,13,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,14,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,15,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,16,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,17,0,0.0,No missing values
+SWIR,46,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,46,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,46,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,47,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,11,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,12,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,13,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,14,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,15,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,16,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,17,0,0.0,No missing values
+SWIR,47,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,47,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,47,EPO_67,Non-infected,20,1,50.0,D_count
+SWIR,48,EPO_67,Non-infected,-1,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,0,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,4,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,5,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,6,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,7,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,8,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,10,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,11,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,12,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,13,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,14,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,15,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,16,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,17,0,0.0,No missing values
+SWIR,48,EPO_67,Non-infected,18,1,50.0,D_count
+SWIR,48,EPO_67,Non-infected,19,1,50.0,D_count
+SWIR,48,EPO_67,Non-infected,20,1,50.0,D_count

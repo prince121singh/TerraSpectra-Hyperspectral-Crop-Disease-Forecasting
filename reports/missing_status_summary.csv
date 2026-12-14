@@ -1,0 +1,6 @@
+side,status,total_records,missing_count,observed_count
+G,Not sampled,342,342,0
+G,Observed,1384,0,1384
+G,Technical missing,2,2,0
+D,Not sampled,762,762,0
+D,Observed,966,0,966

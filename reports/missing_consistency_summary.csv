@@ -1,0 +1,3 @@
+side,total_records,mismatch_count,consistency_status
+G,1728,0,PASS
+D,1728,0,PASS

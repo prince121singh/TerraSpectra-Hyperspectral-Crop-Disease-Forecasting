@@ -1,0 +1,10 @@
+column,total_records,missing_count,missing_percentage
+sensor,1728,0,0.0
+pot,1728,0,0.0
+genotype,1728,0,0.0
+treatment,1728,0,0.0
+dpi,1728,0,0.0
+G_count,1728,344,19.90740740740741
+D_count,1728,762,44.09722222222222
+G_status,1728,0,0.0
+D_status,1728,0,0.0
