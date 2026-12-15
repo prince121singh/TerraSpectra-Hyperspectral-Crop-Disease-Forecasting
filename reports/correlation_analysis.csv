@@ -1,0 +1,2 @@
+group,variable_1,variable_2,sample_size,pearson_r,pearson_pvalue,spearman_rho,spearman_pvalue
+All sensors - pot averages,G_mean,D_mean,48,0.2992698020205487,0.03879352648186533,0.27421480350655225,0.05928583919011909
