@@ -1,0 +1,11 @@
+sensor,measurement,status,record_count,percentage
+SWIR,G,Observed,692,80.09
+SWIR,G,Not sampled,171,19.79
+SWIR,G,Technical missing,1,0.12
+SWIR,D,Observed,483,55.9
+SWIR,D,Not sampled,381,44.1
+VNIR,G,Observed,692,80.09
+VNIR,G,Not sampled,171,19.79
+VNIR,G,Technical missing,1,0.12
+VNIR,D,Observed,483,55.9
+VNIR,D,Not sampled,381,44.1

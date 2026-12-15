@@ -1,0 +1,5 @@
+sensor,treatment,total_records,G_observed_count,G_mean,G_median,D_observed_count,D_mean,D_median
+SWIR,Infected,432,345,2.8058,3.0,243,2.8148,3.0
+SWIR,Non-infected,432,347,2.9135,3.0,240,2.7625,3.0
+VNIR,Infected,432,345,2.8029,3.0,243,2.8189,3.0
+VNIR,Non-infected,432,347,2.9135,3.0,240,2.7625,3.0

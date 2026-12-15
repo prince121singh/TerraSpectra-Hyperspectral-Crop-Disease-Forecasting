@@ -1,0 +1,5 @@
+sensor,measurement,total_records,observed_count,missing_count,missing_percentage,mean,median,std,minimum,maximum
+SWIR,G_count,864,692,172,19.91,2.8598,3.0,0.3557,1.0,3.0
+SWIR,D_count,864,483,381,44.1,2.7888,3.0,0.4427,1.0,3.0
+VNIR,G_count,864,692,172,19.91,2.8584,3.0,0.353,1.0,3.0
+VNIR,D_count,864,483,381,44.1,2.7909,3.0,0.446,1.0,3.0

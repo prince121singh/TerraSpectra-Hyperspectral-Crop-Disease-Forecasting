@@ -1,0 +1,5 @@
+sensor,genotype,total_records,G_observed_count,G_mean,G_median,D_observed_count,D_mean,D_median
+SWIR,EPO_67,432,344,2.8837,3.0,243,2.8189,3.0
+SWIR,EPO_68,432,348,2.8362,3.0,240,2.7583,3.0
+VNIR,EPO_67,432,344,2.8837,3.0,243,2.8189,3.0
+VNIR,EPO_68,432,348,2.8333,3.0,240,2.7625,3.0
