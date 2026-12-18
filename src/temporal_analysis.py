@@ -12,8 +12,8 @@ REQUIRED_COLUMNS = {
 }
 
 
-def analyze_temporal_sampling(data):
-    """Analyze temporal observation gaps for every sensor-pot pair."""
+def validate_temporal_data(data):
+    """Validate and prepare collection data."""
 
     missing = REQUIRED_COLUMNS.difference(data.columns)
 
@@ -36,12 +36,20 @@ def analyze_temporal_sampling(data):
     if df.empty:
         raise ValueError("No valid numeric DPI values found.")
 
-    for column in ["G_status", "D_status"]:
+    for column in ["sensor", "G_status", "D_status"]:
         df[column] = (
             df[column]
             .astype("string")
             .str.strip()
         )
+
+    return df
+
+
+def analyze_temporal_sampling(data):
+    """Analyze temporal observation gaps for every sensor-pot pair."""
+
+    df = validate_temporal_data(data)
 
     records = []
 
@@ -163,7 +171,167 @@ def analyze_temporal_sampling(data):
     return detail, summary
 
 
+def analyze_temporal_trends(data):
+    """
+    Analyze observation counts and rates across DPI
+    for every sensor.
+    """
+
+    df = validate_temporal_data(data)
+
+    records = []
+
+    for (sensor, dpi), group in df.groupby(
+        ["sensor", "dpi"], dropna=False
+    ):
+
+        total_records = len(group)
+
+        g_observed = group["G_status"].eq("Observed").sum()
+        d_observed = group["D_status"].eq("Observed").sum()
+
+        records.append({
+            "sensor": sensor,
+            "dpi": dpi,
+            "total_records": total_records,
+            "G_observed_count": int(g_observed),
+            "D_observed_count": int(d_observed),
+            "G_observation_rate": round(
+                g_observed / total_records * 100, 2
+            ),
+            "D_observation_rate": round(
+                d_observed / total_records * 100, 2
+            ),
+        })
+
+    result = pd.DataFrame(records)
+
+    return result.sort_values(
+        ["sensor", "dpi"]
+    ).reset_index(drop=True)
+
+
+def analyze_temporal_continuity(data):
+    """
+    Identify unobserved scheduled sampling points
+    between consecutive observed DPI values.
+    """
+
+    df = validate_temporal_data(data)
+
+    records = []
+
+    for (sensor, pot), group in df.groupby(
+        ["sensor", "pot"], dropna=False
+    ):
+
+        scheduled_days = sorted(
+            group["dpi"].unique().tolist()
+        )
+
+        for label, status_column in [
+            ("G", "G_status"),
+            ("D", "D_status"),
+        ]:
+
+            observed_days = sorted(
+                group.loc[
+                    group[status_column].eq("Observed"),
+                    "dpi"
+                ].unique().tolist()
+            )
+
+            missed_points = []
+
+            for left, right in zip(
+                observed_days, observed_days[1:]
+            ):
+
+                missed = [
+                    day for day in scheduled_days
+                    if left < day < right
+                ]
+
+                missed_points.extend(missed)
+
+            records.append({
+                "sensor": sensor,
+                "pot": pot,
+                "measurement": label,
+                "observed_days": len(observed_days),
+                "missed_scheduled_points": len(
+                    set(missed_points)
+                ),
+                "maximum_consecutive_gap": max(
+                    [
+                        right - left
+                        for left, right in zip(
+                            observed_days,
+                            observed_days[1:]
+                        )
+                    ],
+                    default=None
+                ),
+                "continuity_status": (
+                    "Insufficient observations"
+                    if len(observed_days) < 2
+                    else (
+                        "Continuous"
+                        if not missed_points
+                        else "Gaps detected"
+                    )
+                ),
+            })
+
+    return pd.DataFrame(records)
+
+
+def analyze_temporal_coverage(data):
+    """
+    Calculate sensor-wise observation and sampling coverage.
+    """
+
+    df = validate_temporal_data(data)
+
+    records = []
+
+    for sensor, group in df.groupby("sensor"):
+
+        total_records = len(group)
+
+        g_observed = group["G_status"].eq("Observed").sum()
+        d_observed = group["D_status"].eq("Observed").sum()
+
+        records.append({
+            "sensor": sensor,
+            "total_records": total_records,
+            "G_observed": int(g_observed),
+            "G_not_sampled": int(
+                group["G_status"].eq("Not sampled").sum()
+            ),
+            "G_technical_missing": int(
+                group["G_status"].eq("Technical missing").sum()
+            ),
+            "G_coverage_percentage": round(
+                g_observed / total_records * 100, 2
+            ),
+            "D_observed": int(d_observed),
+            "D_not_sampled": int(
+                group["D_status"].eq("Not sampled").sum()
+            ),
+            "D_technical_missing": int(
+                group["D_status"].eq("Technical missing").sum()
+            ),
+            "D_coverage_percentage": round(
+                d_observed / total_records * 100, 2
+            ),
+        })
+
+    return pd.DataFrame(records)
+
+
 def main():
+
     project_root = Path(__file__).resolve().parent.parent
 
     input_file = (
@@ -178,23 +346,53 @@ def main():
 
     data = pd.read_csv(input_file)
 
+    # Existing analysis
     detail, summary = analyze_temporal_sampling(data)
 
-    detail.to_csv(
-        output_dir / "temporal_sampling_detail.csv",
-        index=False
-    )
+    # New temporal analyses
+    trends = analyze_temporal_trends(data)
 
-    summary.to_csv(
-        output_dir / "temporal_sampling_summary.csv",
-        index=False
-    )
+    continuity = analyze_temporal_continuity(data)
 
-    print("TEMPORAL SAMPLING ANALYSIS")
-    print("=" * 45)
+    coverage = analyze_temporal_coverage(data)
+
+    # Save reports
+    reports = {
+        "temporal_sampling_detail.csv": detail,
+        "temporal_sampling_summary.csv": summary,
+        "temporal_trend_analysis.csv": trends,
+        "temporal_continuity_report.csv": continuity,
+        "temporal_coverage_summary.csv": coverage,
+    }
+
+    for filename, report in reports.items():
+        report.to_csv(
+            output_dir / filename,
+            index=False
+        )
+
+    print("\nADVANCED TEMPORAL ANALYSIS")
+    print("=" * 55)
+
+    print("\nSENSOR-WISE TEMPORAL SUMMARY")
     print(summary.to_string(index=False))
-    print("\nDetailed records:", len(detail))
-    print("Reports saved successfully.")
+
+    print("\nTEMPORAL TREND ANALYSIS")
+    print(trends.head(10).to_string(index=False))
+
+    print("\nTEMPORAL CONTINUITY")
+    print(
+        continuity["continuity_status"]
+        .value_counts()
+        .to_string()
+    )
+
+    print("\nTEMPORAL COVERAGE")
+    print(coverage.to_string(index=False))
+
+    print("\nTotal sensor-pot records:", len(detail))
+    print("Reports generated:", len(reports))
+    print("All temporal reports saved successfully.")
 
 
 if __name__ == "__main__":

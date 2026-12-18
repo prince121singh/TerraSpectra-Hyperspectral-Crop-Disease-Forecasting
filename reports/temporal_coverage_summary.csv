@@ -1,0 +1,3 @@
+sensor,total_records,G_observed,G_not_sampled,G_technical_missing,G_coverage_percentage,D_observed,D_not_sampled,D_technical_missing,D_coverage_percentage
+SWIR,864,692,171,1,80.09,483,381,0,55.9
+VNIR,864,692,171,1,80.09,483,381,0,55.9
