@@ -1,0 +1,8 @@
+validation,status,issue_count,details
+Required columns,PASS,0,All required columns are present.
+Unique pot-sensor records,PASS,0,Each pot should have one record per sensor.
+Missing G measurements,PASS,0,Missing values are preserved as NaN.
+Missing D measurements,PASS,0,Missing values are preserved as NaN.
+Sensor availability,PASS,0,Both VNIR and SWIR are available.
+G_mean availability,PASS,0,Valid records: 96
+D_mean availability,PASS,0,Valid records: 96

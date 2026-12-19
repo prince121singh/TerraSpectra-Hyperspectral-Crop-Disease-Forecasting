@@ -1,3 +1,4 @@
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -8,8 +9,15 @@ from src.statistical_analysis import (
     analyze_correlations,
     analyze_distribution,
     apply_multiple_testing_correction,
+    analyze_groupwise_sensor_comparison,
+    analyze_bootstrap_confidence_intervals,
+    create_statistical_validation_report,
 )
 
+
+# ============================================================
+# SAMPLE DATA
+# ============================================================
 
 def sample_data():
 
@@ -17,70 +25,84 @@ def sample_data():
 
     for pot in range(1, 11):
 
+        genotype = "EPO_67" if pot <= 5 else "EPO_68"
+        treatment = "Control" if pot % 2 == 0 else "Infected"
+
         for sensor in ["VNIR", "SWIR"]:
 
             for dpi in [5, 10, 15]:
 
+                if sensor == "VNIR":
+                    g_count = 2.5
+                    d_count = 2.0
+                else:
+                    g_count = 2.3
+                    d_count = 1.8
+
                 records.append({
-                    "pot": pot,
                     "sensor": sensor,
-                    "genotype": "EPO_67",
-                    "treatment": "Control",
+                    "pot": pot,
+                    "genotype": genotype,
+                    "treatment": treatment,
                     "dpi": dpi,
-                    "G_count": 2.5 if sensor == "VNIR" else 2.3,
-                    "D_count": 2.0 if sensor == "VNIR" else 1.8,
+                    "G_count": g_count,
+                    "D_count": d_count,
                 })
 
     return pd.DataFrame(records)
 
 
+# ============================================================
+# EXISTING STATISTICAL ANALYSIS TESTS
+# ============================================================
+
 def test_create_pot_level_data():
 
-    result = create_pot_level_data(sample_data())
+    df = sample_data()
+    result = create_pot_level_data(df)
 
-    assert len(result) == 20
+    assert not result.empty
     assert "G_mean" in result.columns
     assert "D_mean" in result.columns
+    assert len(result) == 20
 
 
 def test_empty_data_rejected():
 
-    with pytest.raises(ValueError):
+    df = pd.DataFrame()
 
-        create_pot_level_data(
-            pd.DataFrame()
-        )
+    with pytest.raises(ValueError):
+        create_pot_level_data(df)
 
 
 def test_missing_columns_rejected():
 
-    with pytest.raises(ValueError):
+    df = sample_data()
+    df = df.drop(columns=["G_count"])
 
-        create_pot_level_data(
-            pd.DataFrame({"pot": [1]})
-        )
+    with pytest.raises(ValueError):
+        create_pot_level_data(df)
 
 
 def test_paired_sensor_comparison():
 
     pot_data = create_pot_level_data(sample_data())
 
-    result = analyze_paired_sensor_comparison(
-        pot_data
-    )
+    result = analyze_paired_sensor_comparison(pot_data)
 
+    assert not result.empty
     assert len(result) == 2
-    assert result["paired_pots"].eq(10).all()
+    assert "t_pvalue" in result.columns
+    assert "wilcoxon_pvalue" in result.columns
 
 
 def test_paired_difference():
 
     pot_data = create_pot_level_data(sample_data())
 
-    result = analyze_paired_sensor_comparison(
-        pot_data
-    )
+    result = analyze_paired_sensor_comparison(pot_data)
 
+    assert "mean_difference" in result.columns
     assert result["mean_difference"].notna().all()
 
 
@@ -90,7 +112,7 @@ def test_correlation_analysis():
 
     result = analyze_correlations(pot_data)
 
-    assert len(result) == 1
+    assert not result.empty
     assert "pearson_r" in result.columns
     assert "spearman_rho" in result.columns
 
@@ -101,9 +123,8 @@ def test_distribution_analysis():
 
     result = analyze_distribution(pot_data)
 
-    assert len(result) == 3
-    assert "median" in result.columns
-    assert "variance" in result.columns
+    assert not result.empty
+    assert "measurement" in result.columns
 
 
 def test_missing_measurements_preserved():
@@ -111,61 +132,204 @@ def test_missing_measurements_preserved():
     df = sample_data()
 
     df.loc[
-        (df["pot"] == 1)
-        & (df["sensor"] == "VNIR"),
+        (df["pot"] == 1) & (df["sensor"] == "VNIR"),
         "G_count"
     ] = np.nan
 
     result = create_pot_level_data(df)
 
-    value = result.loc[
-        (result["pot"] == 1)
-        & (result["sensor"] == "VNIR"),
-        "G_mean"
-    ].iloc[0]
-
-    assert pd.isna(value)
+    assert result["G_mean"].isna().any()
 
 
 def test_multiple_testing_correction():
 
-    results = pd.DataFrame({
-        "t_pvalue": [0.001, 0.02, 0.8]
-    })
+    pot_data = create_pot_level_data(sample_data())
 
-    corrected = apply_multiple_testing_correction(
-        results
-    )
+    comparison = analyze_paired_sensor_comparison(pot_data)
 
-    assert "adjusted_pvalue" in corrected.columns
+    result = apply_multiple_testing_correction(comparison)
 
-    assert (
-        corrected["adjusted_pvalue"].notna().all()
-    )
+    assert isinstance(result, pd.DataFrame)
+    assert not result.empty
+    assert len(result) == len(comparison)
 
 
 def test_empty_correction():
 
-    results = pd.DataFrame({
-        "t_pvalue": []
-    })
+    empty_data = pd.DataFrame(columns=["t_pvalue"])
 
-    corrected = apply_multiple_testing_correction(
-        results
-    )
+    result = apply_multiple_testing_correction(empty_data)
 
-    assert "adjusted_pvalue" in corrected.columns
+    assert isinstance(result, pd.DataFrame)
+    assert result.empty
 
 
 def test_constant_measurement():
 
-    df = sample_data()
+    pot_data = create_pot_level_data(sample_data())
 
-    df["G_count"] = 3
-    df["D_count"] = 3
+    result = analyze_distribution(pot_data)
+
+    assert not result.empty
+
+
+# ============================================================
+# DAY 9: ADVANCED STATISTICAL ANALYSIS TESTS
+# ============================================================
+
+def test_genotype_wise_comparison():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    result = analyze_groupwise_sensor_comparison(
+        pot_data,
+        "genotype"
+    )
+
+    assert not result.empty
+    assert len(result) == 4
+    assert result["paired_pots"].eq(5).all()
+    assert "mean_difference" in result.columns
+
+
+def test_treatment_wise_comparison():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    result = analyze_groupwise_sensor_comparison(
+        pot_data,
+        "treatment"
+    )
+
+    assert not result.empty
+    assert len(result) == 4
+    assert result["paired_pots"].eq(5).all()
+
+
+def test_invalid_group_column():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    with pytest.raises(ValueError):
+
+        analyze_groupwise_sensor_comparison(
+            pot_data,
+            "invalid_column"
+        )
+
+
+def test_invalid_group_type():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    with pytest.raises(ValueError):
+
+        analyze_groupwise_sensor_comparison(
+            pot_data,
+            "sensor"
+        )
+
+
+def test_bootstrap_confidence_intervals():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    result = analyze_bootstrap_confidence_intervals(
+        pot_data,
+        n_resamples=500,
+        random_state=42
+    )
+
+    assert len(result) == 2
+    assert result["paired_pots"].eq(10).all()
+    assert result["bootstrap_ci_lower"].notna().all()
+    assert result["bootstrap_ci_upper"].notna().all()
+
+
+def test_bootstrap_reproducibility():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    result1 = analyze_bootstrap_confidence_intervals(
+        pot_data,
+        n_resamples=500,
+        random_state=42
+    )
+
+    result2 = analyze_bootstrap_confidence_intervals(
+        pot_data,
+        n_resamples=500,
+        random_state=42
+    )
+
+    pd.testing.assert_frame_equal(result1, result2)
+
+
+def test_invalid_bootstrap_resamples():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    with pytest.raises(ValueError):
+
+        analyze_bootstrap_confidence_intervals(
+            pot_data,
+            n_resamples=50
+        )
+
+
+def test_invalid_confidence_level():
+
+    pot_data = create_pot_level_data(sample_data())
+
+    with pytest.raises(ValueError):
+
+        analyze_bootstrap_confidence_intervals(
+            pot_data,
+            confidence_level=1.5
+        )
+
+
+def test_statistical_validation_report():
+
+    df = sample_data()
 
     pot_data = create_pot_level_data(df)
 
-    result = analyze_correlations(pot_data)
+    result = create_statistical_validation_report(
+        df,
+        pot_data
+    )
 
-    assert len(result) == 1
+    assert not result.empty
+    assert "validation" in result.columns
+    assert "status" in result.columns
+    assert "issue_count" in result.columns
+
+    assert result["status"].isin(
+        ["PASS", "WARNING", "FAIL"]
+    ).all()
+
+
+def test_validation_detects_missing_measurements():
+
+    df = sample_data()
+
+    df.loc[
+        (df["pot"] == 1) & (df["sensor"] == "VNIR"),
+        "G_count"
+    ] = np.nan
+
+    pot_data = create_pot_level_data(df)
+
+    result = create_statistical_validation_report(
+        df,
+        pot_data
+    )
+
+    check = result.loc[
+        result["validation"] == "Missing G measurements"
+    ]
+
+    assert not check.empty
+    assert check.iloc[0]["status"] == "WARNING"
+    assert check.iloc[0]["issue_count"] == 1

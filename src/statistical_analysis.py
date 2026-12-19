@@ -9,7 +9,7 @@ from statsmodels.stats.multitest import multipletests
 
 
 # ============================================================
-# PROJECT PATHS AND CONFIGURATION
+# 1. PROJECT PATHS AND CONFIGURATION
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -44,12 +44,12 @@ MEASUREMENTS = [
 
 
 # ============================================================
-# 1. LOAD AND VALIDATE DATA
+# 2. LOAD AND VALIDATE DATA
 # ============================================================
 
 def load_statistical_data(file_path=DATA_PATH):
     """
-    Load and validate collection data for statistical analysis.
+    Load and validate collection data.
     """
 
     file_path = Path(file_path)
@@ -84,6 +84,7 @@ def load_statistical_data(file_path=DATA_PATH):
     ]
 
     for column in numeric_columns:
+
         df[column] = pd.to_numeric(
             df[column],
             errors="coerce"
@@ -96,9 +97,12 @@ def load_statistical_data(file_path=DATA_PATH):
         .str.upper()
     )
 
-    available_sensors = set(df["sensor"].unique())
+    available_sensors = set(
+        df["sensor"].unique()
+    )
 
     if not set(SENSORS).issubset(available_sensors):
+
         raise ValueError(
             "Both VNIR and SWIR sensor records are required."
         )
@@ -107,7 +111,7 @@ def load_statistical_data(file_path=DATA_PATH):
 
 
 # ============================================================
-# 2. CREATE POT-LEVEL DATA
+# 3. CREATE POT-LEVEL DATA
 # ============================================================
 
 def create_pot_level_data(df):
@@ -118,19 +122,9 @@ def create_pot_level_data(df):
     They are not replaced with zero.
     """
 
-    required = [
-        "pot",
-        "sensor",
-        "genotype",
-        "treatment",
-        "dpi",
-        "G_count",
-        "D_count",
-    ]
-
     missing = [
         column
-        for column in required
+        for column in REQUIRED_COLUMNS
         if column not in df.columns
     ]
 
@@ -141,20 +135,16 @@ def create_pot_level_data(df):
 
     data = df.copy()
 
-    data["G_count"] = pd.to_numeric(
-        data["G_count"],
-        errors="coerce"
-    )
+    for column in [
+        "G_count",
+        "D_count",
+        "dpi",
+    ]:
 
-    data["D_count"] = pd.to_numeric(
-        data["D_count"],
-        errors="coerce"
-    )
-
-    data["dpi"] = pd.to_numeric(
-        data["dpi"],
-        errors="coerce"
-    )
+        data[column] = pd.to_numeric(
+            data[column],
+            errors="coerce"
+        )
 
     pot_data = (
         data.groupby(
@@ -174,15 +164,12 @@ def create_pot_level_data(df):
 
 
 # ============================================================
-# 3. PAIRED SENSOR COMPARISON
+# 4. PAIRED SENSOR COMPARISON
 # ============================================================
 
 def analyze_paired_sensor_comparison(pot_data):
     """
     Compare VNIR and SWIR using paired pot-level observations.
-
-    VNIR and SWIR measurements from the same pot are treated
-    as paired observations.
     """
 
     records = []
@@ -218,10 +205,6 @@ def analyze_paired_sensor_comparison(pot_data):
             sd_difference / np.sqrt(n)
         )
 
-        # ----------------------------------------------------
-        # 95% CONFIDENCE INTERVAL
-        # ----------------------------------------------------
-
         critical_value = stats.t.ppf(
             0.975,
             df=n - 1
@@ -237,14 +220,10 @@ def analyze_paired_sensor_comparison(pot_data):
             + critical_value * standard_error
         )
 
-        # ----------------------------------------------------
         # PAIRED T-TEST
-        # ----------------------------------------------------
 
         if np.isclose(sd_difference, 0):
 
-            # Identical differences have zero variance.
-            # The t-statistic is undefined in this situation.
             t_statistic = np.nan
             t_pvalue = np.nan
 
@@ -258,13 +237,10 @@ def analyze_paired_sensor_comparison(pot_data):
             t_statistic = t_result.statistic
             t_pvalue = t_result.pvalue
 
-        # ----------------------------------------------------
-        # WILCOXON SIGNED-RANK TEST
-        # ----------------------------------------------------
+        # WILCOXON TEST
 
         if np.allclose(difference, 0):
 
-            # No paired differences.
             wilcoxon_statistic = 0.0
             wilcoxon_pvalue = 1.0
 
@@ -290,9 +266,7 @@ def analyze_paired_sensor_comparison(pot_data):
                 wilcoxon_statistic = np.nan
                 wilcoxon_pvalue = np.nan
 
-        # ----------------------------------------------------
-        # COHEN'S DZ EFFECT SIZE
-        # ----------------------------------------------------
+        # COHEN'S DZ
 
         if sd_difference > 0:
 
@@ -303,10 +277,6 @@ def analyze_paired_sensor_comparison(pot_data):
         else:
 
             effect_size = np.nan
-
-        # ----------------------------------------------------
-        # SAVE RESULTS
-        # ----------------------------------------------------
 
         records.append({
 
@@ -344,33 +314,24 @@ def analyze_paired_sensor_comparison(pot_data):
 
 
 # ============================================================
-# 4. CORRELATION ANALYSIS
+# 5. CORRELATION ANALYSIS
 # ============================================================
 
 def analyze_correlations(pot_data):
     """
     Calculate Pearson and Spearman correlations.
 
-    First, VNIR and SWIR measurements are averaged for each pot.
-    This avoids treating repeated sensor observations from
-    the same pot as independent samples.
+    VNIR and SWIR measurements are averaged for each pot.
     """
 
     data = pot_data.copy()
 
-    data["G_mean"] = pd.to_numeric(
-        data["G_mean"],
-        errors="coerce"
-    )
+    for column in ["G_mean", "D_mean"]:
 
-    data["D_mean"] = pd.to_numeric(
-        data["D_mean"],
-        errors="coerce"
-    )
-
-    # --------------------------------------------------------
-    # AGGREGATE TO ONE ROW PER POT
-    # --------------------------------------------------------
+        data[column] = pd.to_numeric(
+            data[column],
+            errors="coerce"
+        )
 
     pot_averages = (
         data.groupby("pot")[["G_mean", "D_mean"]]
@@ -387,10 +348,6 @@ def analyze_correlations(pot_data):
 
     d_values = pot_averages["D_mean"]
 
-    # --------------------------------------------------------
-    # CHECK CONSTANT INPUT
-    # --------------------------------------------------------
-
     if (
         g_values.nunique() < 2
         or d_values.nunique() < 2
@@ -404,22 +361,13 @@ def analyze_correlations(pot_data):
 
     else:
 
-        # ----------------------------------------------------
-        # PEARSON CORRELATION
-        # ----------------------------------------------------
-
         pearson = stats.pearsonr(
             g_values,
             d_values
         )
 
         pearson_r = pearson.statistic
-
         pearson_p = pearson.pvalue
-
-        # ----------------------------------------------------
-        # SPEARMAN CORRELATION
-        # ----------------------------------------------------
 
         spearman = stats.spearmanr(
             g_values,
@@ -427,7 +375,6 @@ def analyze_correlations(pot_data):
         )
 
         spearman_rho = spearman.statistic
-
         spearman_p = spearman.pvalue
 
     records.append({
@@ -454,7 +401,7 @@ def analyze_correlations(pot_data):
 
 
 # ============================================================
-# 5. DISTRIBUTION ANALYSIS
+# 6. DISTRIBUTION ANALYSIS
 # ============================================================
 
 def analyze_distribution(pot_data):
@@ -513,7 +460,7 @@ def analyze_distribution(pot_data):
 
 
 # ============================================================
-# 6. MULTIPLE TESTING CORRECTION
+# 7. MULTIPLE TESTING CORRECTION
 # ============================================================
 
 def apply_multiple_testing_correction(results):
@@ -524,8 +471,14 @@ def apply_multiple_testing_correction(results):
     corrected = results.copy()
 
     if corrected.empty:
-        corrected["adjusted_pvalue"] = pd.Series(dtype=float)
-        corrected["significant"] = pd.Series(dtype=bool)
+
+        corrected["adjusted_pvalue"] = pd.Series(
+            dtype=float
+        )
+
+        corrected["significant"] = pd.Series(
+            dtype=bool
+        )
 
         return corrected
 
@@ -533,9 +486,7 @@ def apply_multiple_testing_correction(results):
 
     corrected["significant"] = False
 
-    valid_mask = (
-        corrected["t_pvalue"].notna()
-    )
+    valid_mask = corrected["t_pvalue"].notna()
 
     valid_pvalues = corrected.loc[
         valid_mask,
@@ -565,7 +516,352 @@ def apply_multiple_testing_correction(results):
 
 
 # ============================================================
-# 7. SAVE STATISTICAL CHARTS
+# 8. DAY 9: GROUP-WISE PAIRED SENSOR COMPARISON
+# ============================================================
+
+def analyze_groupwise_sensor_comparison(
+    pot_data,
+    group_column
+):
+    """
+    Compare VNIR and SWIR separately within genotype
+    or treatment groups.
+    """
+
+    if group_column not in pot_data.columns:
+
+        raise ValueError(
+            f"Missing grouping column: {group_column}"
+        )
+
+    if group_column not in ["genotype", "treatment"]:
+
+        raise ValueError(
+            "group_column must be genotype or treatment."
+        )
+
+    records = []
+
+    grouped = pot_data.groupby(
+        group_column,
+        dropna=True
+    )
+
+    for group_value, group_data in grouped:
+
+        for measurement in MEASUREMENTS:
+
+            pivot = group_data.pivot(
+                index="pot",
+                columns="sensor",
+                values=measurement
+            )
+
+            if not set(SENSORS).issubset(pivot.columns):
+                continue
+
+            paired = pivot[SENSORS].dropna()
+
+            n = len(paired)
+
+            if n < 2:
+                continue
+
+            difference = (
+                paired["VNIR"] - paired["SWIR"]
+            )
+
+            mean_difference = difference.mean()
+
+            sd_difference = difference.std(ddof=1)
+
+            if sd_difference > 0:
+
+                test = stats.ttest_rel(
+                    paired["VNIR"],
+                    paired["SWIR"]
+                )
+
+                t_statistic = test.statistic
+                p_value = test.pvalue
+
+                cohens_dz = (
+                    mean_difference / sd_difference
+                )
+
+            else:
+
+                t_statistic = np.nan
+                p_value = np.nan
+                cohens_dz = np.nan
+
+            records.append({
+
+                "group_column": group_column,
+
+                "group_value": group_value,
+
+                "measurement": measurement,
+
+                "paired_pots": n,
+
+                "VNIR_mean": paired["VNIR"].mean(),
+
+                "SWIR_mean": paired["SWIR"].mean(),
+
+                "mean_difference": mean_difference,
+
+                "difference_std": sd_difference,
+
+                "t_statistic": t_statistic,
+
+                "pvalue": p_value,
+
+                "cohens_dz": cohens_dz,
+
+            })
+
+    return pd.DataFrame(records)
+
+
+# ============================================================
+# 9. DAY 9: BOOTSTRAP CONFIDENCE INTERVAL
+# ============================================================
+
+def analyze_bootstrap_confidence_intervals(
+    pot_data,
+    n_resamples=2000,
+    confidence_level=0.95,
+    random_state=42
+):
+    """
+    Calculate bootstrap confidence intervals for paired
+    VNIR-SWIR mean differences.
+
+    Resampling is performed on paired pot differences.
+    """
+
+    if n_resamples < 100:
+
+        raise ValueError(
+            "n_resamples must be at least 100."
+        )
+
+    if not 0 < confidence_level < 1:
+
+        raise ValueError(
+            "confidence_level must be between 0 and 1."
+        )
+
+    records = []
+
+    rng = np.random.default_rng(
+        random_state
+    )
+
+    for measurement in MEASUREMENTS:
+
+        pivot = pot_data.pivot(
+            index="pot",
+            columns="sensor",
+            values=measurement
+        )
+
+        if not set(SENSORS).issubset(pivot.columns):
+            continue
+
+        paired = pivot[SENSORS].dropna()
+
+        differences = (
+            paired["VNIR"] - paired["SWIR"]
+        ).to_numpy()
+
+        n = len(differences)
+
+        if n < 2:
+            continue
+
+        bootstrap_means = np.array([
+
+            np.mean(
+                rng.choice(
+                    differences,
+                    size=n,
+                    replace=True
+                )
+            )
+
+            for _ in range(n_resamples)
+
+        ])
+
+        alpha = 1 - confidence_level
+
+        lower = np.quantile(
+            bootstrap_means,
+            alpha / 2
+        )
+
+        upper = np.quantile(
+            bootstrap_means,
+            1 - alpha / 2
+        )
+
+        records.append({
+
+            "measurement": measurement,
+
+            "paired_pots": n,
+
+            "mean_difference": differences.mean(),
+
+            "bootstrap_ci_lower": lower,
+
+            "bootstrap_ci_upper": upper,
+
+            "confidence_level": confidence_level,
+
+            "bootstrap_resamples": n_resamples,
+
+        })
+
+    return pd.DataFrame(records)
+
+
+# ============================================================
+# 10. DAY 9: STATISTICAL VALIDATION REPORT
+# ============================================================
+
+def create_statistical_validation_report(
+    df,
+    pot_data
+):
+    """
+    Generate data-quality checks before statistical analysis.
+    """
+
+    records = []
+
+    def add_check(
+        name,
+        status,
+        count,
+        details
+    ):
+
+        records.append({
+
+            "validation": name,
+
+            "status": status,
+
+            "issue_count": count,
+
+            "details": details,
+
+        })
+
+    # REQUIRED COLUMNS
+
+    missing_columns = [
+        col
+        for col in REQUIRED_COLUMNS
+        if col not in df.columns
+    ]
+
+    add_check(
+        "Required columns",
+        "PASS" if not missing_columns else "FAIL",
+        len(missing_columns),
+        (
+            "All required columns are present."
+            if not missing_columns
+            else f"Missing columns: {missing_columns}"
+        )
+    )
+
+    # POT-SENSOR UNIQUENESS
+
+    duplicate_count = int(
+        pot_data.duplicated(
+            subset=["pot", "sensor"]
+        ).sum()
+    )
+
+    add_check(
+        "Unique pot-sensor records",
+        "PASS" if duplicate_count == 0 else "FAIL",
+        duplicate_count,
+        "Each pot should have one record per sensor."
+    )
+
+    # MISSING G MEASUREMENTS
+
+    missing_g = int(
+        pot_data["G_mean"].isna().sum()
+    )
+
+    add_check(
+        "Missing G measurements",
+        "PASS" if missing_g == 0 else "WARNING",
+        missing_g,
+        "Missing values are preserved as NaN."
+    )
+
+    # MISSING D MEASUREMENTS
+
+    missing_d = int(
+        pot_data["D_mean"].isna().sum()
+    )
+
+    add_check(
+        "Missing D measurements",
+        "PASS" if missing_d == 0 else "WARNING",
+        missing_d,
+        "Missing values are preserved as NaN."
+    )
+
+    # SENSOR AVAILABILITY
+
+    available_sensors = set(
+        pot_data["sensor"].unique()
+    )
+
+    missing_sensors = (
+        set(SENSORS) - available_sensors
+    )
+
+    add_check(
+        "Sensor availability",
+        "PASS" if not missing_sensors else "FAIL",
+        len(missing_sensors),
+        (
+            "Both VNIR and SWIR are available."
+            if not missing_sensors
+            else f"Missing sensors: {sorted(missing_sensors)}"
+        )
+    )
+
+    # NUMERIC DATA AVAILABILITY
+
+    for column in MEASUREMENTS:
+
+        valid_count = int(
+            pot_data[column].notna().sum()
+        )
+
+        add_check(
+            f"{column} availability",
+            "PASS" if valid_count > 0 else "FAIL",
+            0 if valid_count > 0 else 1,
+            f"Valid records: {valid_count}"
+        )
+
+    return pd.DataFrame(records)
+
+
+# ============================================================
+# 11. SAVE STATISTICAL CHARTS
 # ============================================================
 
 def save_statistical_charts(
@@ -582,9 +878,7 @@ def save_statistical_charts(
         exist_ok=True
     )
 
-    # --------------------------------------------------------
     # CORRELATION HEATMAP
-    # --------------------------------------------------------
 
     correlation_columns = [
         "G_mean",
@@ -664,9 +958,7 @@ def save_statistical_charts(
 
     plt.close(fig)
 
-    # --------------------------------------------------------
-    # STATISTICAL DISTRIBUTION
-    # --------------------------------------------------------
+    # DISTRIBUTION CHARTS
 
     fig, axes = plt.subplots(
         1,
@@ -685,6 +977,14 @@ def save_statistical_charts(
     ):
 
         values = pot_data[column].dropna()
+
+        if values.empty:
+
+            ax.set_title(
+                f"{column} - No Data"
+            )
+
+            continue
 
         ax.boxplot(
             values,
@@ -724,7 +1024,7 @@ def save_statistical_charts(
 
 
 # ============================================================
-# 8. COMPLETE STATISTICAL ANALYSIS
+# 12. COMPLETE STATISTICAL ANALYSIS PIPELINE
 # ============================================================
 
 def run_analysis():
@@ -749,10 +1049,10 @@ def run_analysis():
     )
 
     # --------------------------------------------------------
-    # LOAD DATA
+    # STEP 1: LOAD DATA
     # --------------------------------------------------------
 
-    print("\n[1/7] Loading collection data...")
+    print("\n[1/10] Loading collection data...")
 
     df = load_statistical_data()
 
@@ -762,10 +1062,10 @@ def run_analysis():
     )
 
     # --------------------------------------------------------
-    # POT-LEVEL AGGREGATION
+    # STEP 2: POT-LEVEL AGGREGATION
     # --------------------------------------------------------
 
-    print("\n[2/7] Creating pot-level data...")
+    print("\n[2/10] Creating pot-level data...")
 
     pot_data = create_pot_level_data(df)
 
@@ -773,11 +1073,16 @@ def run_analysis():
         f"Pot-level records generated: {len(pot_data)}"
     )
 
+    pot_data.to_csv(
+        REPORT_DIR / "statistical_pot_level_data.csv",
+        index=False
+    )
+
     # --------------------------------------------------------
-    # PAIRED SENSOR COMPARISON
+    # STEP 3: PAIRED SENSOR COMPARISON
     # --------------------------------------------------------
 
-    print("\n[3/7] Running paired sensor comparison...")
+    print("\n[3/10] Running paired sensor comparison...")
 
     paired_results = (
         analyze_paired_sensor_comparison(
@@ -795,10 +1100,10 @@ def run_analysis():
     )
 
     # --------------------------------------------------------
-    # CORRELATION ANALYSIS
+    # STEP 4: CORRELATION ANALYSIS
     # --------------------------------------------------------
 
-    print("\n[4/7] Running correlation analysis...")
+    print("\n[4/10] Running correlation analysis...")
 
     correlation_results = (
         analyze_correlations(
@@ -816,10 +1121,10 @@ def run_analysis():
     )
 
     # --------------------------------------------------------
-    # DISTRIBUTION ANALYSIS
+    # STEP 5: DISTRIBUTION ANALYSIS
     # --------------------------------------------------------
 
-    print("\n[5/7] Running distribution analysis...")
+    print("\n[5/10] Running distribution analysis...")
 
     distribution_results = (
         analyze_distribution(
@@ -837,10 +1142,10 @@ def run_analysis():
     )
 
     # --------------------------------------------------------
-    # MULTIPLE TESTING CORRECTION
+    # STEP 6: MULTIPLE TESTING CORRECTION
     # --------------------------------------------------------
 
-    print("\n[6/7] Applying multiple testing correction...")
+    print("\n[6/10] Applying multiple testing correction...")
 
     corrected_results = (
         apply_multiple_testing_correction(
@@ -858,10 +1163,100 @@ def run_analysis():
     )
 
     # --------------------------------------------------------
+    # STEP 7: GENOTYPE-WISE COMPARISON
+    # --------------------------------------------------------
+
+    print("\n[7/10] Running genotype-wise comparison...")
+
+    genotype_results = (
+        analyze_groupwise_sensor_comparison(
+            pot_data,
+            "genotype"
+        )
+    )
+
+    genotype_results.to_csv(
+        REPORT_DIR / "genotype_sensor_comparison.csv",
+        index=False
+    )
+
+    print(
+        "Genotype comparison saved."
+    )
+
+    # --------------------------------------------------------
+    # STEP 8: TREATMENT-WISE COMPARISON
+    # --------------------------------------------------------
+
+    print("\n[8/10] Running treatment-wise comparison...")
+
+    treatment_results = (
+        analyze_groupwise_sensor_comparison(
+            pot_data,
+            "treatment"
+        )
+    )
+
+    treatment_results.to_csv(
+        REPORT_DIR / "treatment_sensor_comparison.csv",
+        index=False
+    )
+
+    print(
+        "Treatment comparison saved."
+    )
+
+    # --------------------------------------------------------
+    # STEP 9: BOOTSTRAP CONFIDENCE INTERVAL
+    # --------------------------------------------------------
+
+    print("\n[9/10] Running bootstrap confidence intervals...")
+
+    bootstrap_results = (
+        analyze_bootstrap_confidence_intervals(
+            pot_data,
+            n_resamples=2000,
+            confidence_level=0.95,
+            random_state=42
+        )
+    )
+
+    bootstrap_results.to_csv(
+        REPORT_DIR / "bootstrap_confidence_intervals.csv",
+        index=False
+    )
+
+    print(
+        "Bootstrap confidence intervals saved."
+    )
+
+    # --------------------------------------------------------
+    # STEP 10: VALIDATION REPORT
+    # --------------------------------------------------------
+
+    print("\n[10/10] Creating statistical validation report...")
+
+    validation_results = (
+        create_statistical_validation_report(
+            df,
+            pot_data
+        )
+    )
+
+    validation_results.to_csv(
+        REPORT_DIR / "statistical_validation_report.csv",
+        index=False
+    )
+
+    print(
+        "Statistical validation report saved."
+    )
+
+    # --------------------------------------------------------
     # CHART GENERATION
     # --------------------------------------------------------
 
-    print("\n[7/7] Generating statistical charts...")
+    print("\nGenerating statistical charts...")
 
     save_statistical_charts(
         pot_data,
@@ -902,15 +1297,35 @@ def run_analysis():
         f"Correlation analyses: {len(correlation_results)}"
     )
 
+    print(
+        f"Genotype comparisons: {len(genotype_results)}"
+    )
+
+    print(
+        f"Treatment comparisons: {len(treatment_results)}"
+    )
+
+    print(
+        f"Bootstrap analyses: {len(bootstrap_results)}"
+    )
+
     print("\nGenerated reports:")
 
-    print(" - statistical_summary.csv")
+    report_files = [
+        "statistical_pot_level_data.csv",
+        "paired_sensor_comparison.csv",
+        "correlation_analysis.csv",
+        "statistical_summary.csv",
+        "statistical_test_results.csv",
+        "genotype_sensor_comparison.csv",
+        "treatment_sensor_comparison.csv",
+        "bootstrap_confidence_intervals.csv",
+        "statistical_validation_report.csv",
+    ]
 
-    print(" - statistical_test_results.csv")
+    for filename in report_files:
 
-    print(" - correlation_analysis.csv")
-
-    print(" - paired_sensor_comparison.csv")
+        print(f" - {filename}")
 
     print("\nGenerated charts:")
 
